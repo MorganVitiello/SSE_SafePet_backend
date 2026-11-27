@@ -171,6 +171,8 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
         );
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public ProprietarioResponseDTO getProprietario(Long propId) {
         AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 

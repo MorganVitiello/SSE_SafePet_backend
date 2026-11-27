@@ -144,7 +144,7 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
     //   LISTA PAZIENTI (UGUALE A PRIMA)
     // ================================================================
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public List<PazienteResponseDTO> visualizzaListaPazienti() {
         AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 

@@ -2,6 +2,7 @@ package it.safepet.backend.autenticazione.jwt;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -17,6 +18,7 @@ public class JwtUtil {
     private static final long EXPIRATION_MS = 3600_000; // 1h
 
     private final SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes());
+    private final JwtParser jwtParser = Jwts.parserBuilder().setSigningKey(key).build();
 
     // Generazione token con informazioni extra
     public String generateToken(Long id, String email, Role role) {
@@ -38,10 +40,7 @@ public class JwtUtil {
 
     public boolean validateToken(String token) {
         try {
-            Jwts.parserBuilder()
-                    .setSigningKey(key)
-                    .build()
-                    .parseClaimsJws(token);
+            jwtParser.parseClaimsJws(token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
             return false;
@@ -50,11 +49,7 @@ public class JwtUtil {
 
     // Estrae i claims
     public Claims extractAllClaims(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(key)
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
+        return jwtParser.parseClaimsJws(token).getBody();
     }
 
     // Recupera dati singoli
