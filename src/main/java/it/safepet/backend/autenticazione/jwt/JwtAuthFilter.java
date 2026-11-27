@@ -1,5 +1,7 @@
 package it.safepet.backend.autenticazione.jwt;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpFilter;
@@ -39,16 +41,24 @@ public class JwtAuthFilter extends HttpFilter {
 
         String token = authHeader.substring(7);
 
-        // Verifica token
-        if (!jwtUtil.validateToken(token)) {
+        // Singolo parsing crittografico del token e validazione dei claim
+        final Long userId;
+        final String email;
+        final Role role;
+        try {
+            Claims claims = jwtUtil.extractAllClaims(token);
+            userId = claims.get("id", Long.class);
+            email = claims.get("email", String.class);
+            String roleStr = claims.get("role", String.class);
+            if (userId == null || email == null || roleStr == null) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired token");
+                return;
+            }
+            role = Role.valueOf(roleStr);
+        } catch (JwtException | IllegalArgumentException e) {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired token");
             return;
         }
-
-        // Estrai info utente
-        Long userId = jwtUtil.getId(token);
-        String email = jwtUtil.getEmail(token);
-        Role role = jwtUtil.getRole(token);
 
         AuthContext.setCurrentUser(new AuthenticatedUser(userId, email, role));
 

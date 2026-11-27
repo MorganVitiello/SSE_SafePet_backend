@@ -3,13 +3,13 @@ package it.safepet.backend.reportCliniche.service;
 import it.safepet.backend.gestioneRecensioni.model.Recensione;
 import it.safepet.backend.gestioneRecensioni.repository.RecensioneRepository;
 import it.safepet.backend.gestioneUtente.model.Veterinario;
-import it.safepet.backend.reportCliniche.dto.InfoClinicheDTO;
+import it.safepet.backend.gestioneUtente.repository.VeterinarioRepository;
 import it.safepet.backend.reportCliniche.dto.ElencoResponseDTO;
+import it.safepet.backend.reportCliniche.dto.InfoClinicheDTO;
 import it.safepet.backend.reportCliniche.dto.OrariClinicaResponseDTO;
 import it.safepet.backend.reportCliniche.model.Clinica;
 import it.safepet.backend.reportCliniche.model.OrarioDiApertura;
 import it.safepet.backend.reportCliniche.repository.ClinicaRepository;
-import it.safepet.backend.gestioneUtente.repository.VeterinarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -33,7 +33,9 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
     private final Clock clock;
     private final ZoneId zoneId;
 
-    public ReportClinicheServiceImpl(VeterinarioRepository vetRepo, ClinicaRepository clinRepo, RecensioneRepository recRepo) {
+    public ReportClinicheServiceImpl(VeterinarioRepository vetRepo,
+                                     ClinicaRepository clinRepo,
+                                     RecensioneRepository recRepo) {
         this.veterinarioRepository = vetRepo;
         this.clinicaRepository = clinRepo;
         this.recensioneRepository = recRepo;
@@ -77,9 +79,13 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
             throw new IllegalArgumentException("La longitudine ricevuta non è compresa tra -180 e 180 gradi.");
         }
 
+        ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
+        OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
+        LocalTime now = nowZdt.toLocalTime();
+
         List<Clinica> cliniche = clinicaRepository.findAll();
         return cliniche.stream()
-                .filter(this::isClinicaAperta)
+                .filter(c -> isClinicaAperta(c, today, now))
                 .map(c -> new AbstractMap.SimpleEntry<>(
                         c, haversineKm(lat, lon, c.getLatitudine(), c.getLongitudine())
                 ))
@@ -134,21 +140,22 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
     @Transactional(readOnly = true)
     protected boolean isClinicaAperta(Clinica c) {
         ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
-        DayOfWeek dow = nowZdt.getDayOfWeek(); // LUNEDI..SUNDAY
+        OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
         LocalTime now = nowZdt.toLocalTime();
+        return isClinicaAperta(c, today, now);
+    }
 
+    private boolean isClinicaAperta(Clinica c, OrarioDiApertura.Giorno today, LocalTime now) {
         List<OrarioDiApertura> orari = c.getOrariApertura();
-        if (orari.isEmpty()) {
+        if (orari == null || orari.isEmpty()) {
             return false;
         }
 
         for (OrarioDiApertura o : orari) {
-            // se non è il giorno corrente -> salto
-            if (!giornoEnumMatchesDayOfWeek(o.getGiorno(), dow)) {
+            if (o.getGiorno() != today) {
                 continue;
             }
 
-            // controlla se la clinica è aperta h24
             if (Boolean.TRUE.equals(o.getAperto24h())) {
                 return true;
             }
@@ -157,13 +164,10 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
             LocalTime chiusura = o.getOrarioChiusura();
 
             if (chiusura.isAfter(apertura)) {
-                // intervallo normale nello stesso giorno: apertura <= now < chiusura
                 if (!now.isBefore(apertura) && now.isBefore(chiusura)) {
                     return true;
                 }
             } else {
-                // Intervallo che passa la mezzanotte (es. 22:00 - 03:00)
-                // logica: se now >= apertura OR now < chiusura -> aperto
                 if (!now.isBefore(apertura) || now.isBefore(chiusura)) {
                     return true;
                 }
@@ -172,17 +176,15 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
         return false;
     }
 
-    private boolean giornoEnumMatchesDayOfWeek(OrarioDiApertura.Giorno giorno, DayOfWeek dow) {
-        return switch (giorno) {
-            case LUNEDI -> dow == DayOfWeek.MONDAY;
-            case MARTEDI -> dow == DayOfWeek.TUESDAY;
-            case MERCOLEDI -> dow == DayOfWeek.WEDNESDAY;
-            case GIOVEDI -> dow == DayOfWeek.THURSDAY;
-            case VENERDI -> dow == DayOfWeek.FRIDAY;
-            case SABATO -> dow == DayOfWeek.SATURDAY;
-            case DOMENICA -> dow == DayOfWeek.SUNDAY;
+    private OrarioDiApertura.Giorno mapDayOfWeek(DayOfWeek dow) {
+        return switch (dow) {
+            case MONDAY -> OrarioDiApertura.Giorno.LUNEDI;
+            case TUESDAY -> OrarioDiApertura.Giorno.MARTEDI;
+            case WEDNESDAY -> OrarioDiApertura.Giorno.MERCOLEDI;
+            case THURSDAY -> OrarioDiApertura.Giorno.GIOVEDI;
+            case FRIDAY -> OrarioDiApertura.Giorno.VENERDI;
+            case SATURDAY -> OrarioDiApertura.Giorno.SABATO;
+            case SUNDAY -> OrarioDiApertura.Giorno.DOMENICA;
         };
     }
 }
-
-
