@@ -262,7 +262,6 @@ public class GestionePetController {
             @PathVariable Long petId,
             @RequestBody InserimentoNoteRequestDTO inserimentoNoteRequestDTO) throws IOException {
         inserimentoNoteRequestDTO.setPetId(petId);
-        System.out.println(inserimentoNoteRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestionePetService.creaNota(inserimentoNoteRequestDTO));
     }

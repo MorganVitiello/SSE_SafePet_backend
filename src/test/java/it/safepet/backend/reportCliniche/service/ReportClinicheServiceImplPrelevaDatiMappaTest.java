@@ -254,13 +254,12 @@ class ReportClinicheServiceImplPrelevaDatiMappaTest {
 
         when(clinicaRepository.findAll()).thenReturn(all);
 
-        when(recensioneRepository.countByVeterinarioId(1L)).thenReturn(2);
-        when(recensioneRepository.countByVeterinarioId(2L)).thenReturn(1);
-        when(recensioneRepository.countByVeterinarioId(3L)).thenReturn(0);
-
-        when(veterinarioRepository.calcolaMediaRecensioniVeterinario(1L)).thenReturn(4.5);
-        when(veterinarioRepository.calcolaMediaRecensioniVeterinario(2L)).thenReturn(3.0);
-        when(veterinarioRepository.calcolaMediaRecensioniVeterinario(3L)).thenReturn(0.0);
+        List<Long> expectedVetIds = List.of(1L, 2L, 3L);
+        List<Object[]> stats = List.of(
+                new Object[]{1L, 2L, 4.5},
+                new Object[]{2L, 1L, 3.0}
+        );
+        when(recensioneRepository.findReviewStatsByVeterinarioIds(expectedVetIds)).thenReturn(stats);
 
         List<InfoClinicheDTO> result = service.prelevaDatiMappa(lat, lon);
 
@@ -280,8 +279,7 @@ class ReportClinicheServiceImplPrelevaDatiMappaTest {
         assertThat(first.mediaRecensioni()).isEqualTo(4.5);
 
         verify(clinicaRepository).findAll() ;
-        verify(recensioneRepository, times(3)).countByVeterinarioId(anyLong());
-        verify(veterinarioRepository, times(3)).calcolaMediaRecensioniVeterinario(anyLong());
+        verify(recensioneRepository).findReviewStatsByVeterinarioIds(expectedVetIds);
     }
 
     private OrarioDiApertura.Giorno currentGiorno() {

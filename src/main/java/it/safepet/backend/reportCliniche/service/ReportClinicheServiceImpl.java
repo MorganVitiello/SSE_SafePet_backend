@@ -1,8 +1,6 @@
 package it.safepet.backend.reportCliniche.service;
 
-import it.safepet.backend.gestioneRecensioni.model.Recensione;
 import it.safepet.backend.gestioneRecensioni.repository.RecensioneRepository;
-import it.safepet.backend.gestioneUtente.model.Veterinario;
 import it.safepet.backend.gestioneUtente.repository.VeterinarioRepository;
 import it.safepet.backend.reportCliniche.dto.ElencoResponseDTO;
 import it.safepet.backend.reportCliniche.dto.InfoClinicheDTO;
@@ -21,17 +19,22 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.AbstractMap;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @Service
 @Validated
 public class ReportClinicheServiceImpl implements ReportClinicheService {
+    private static final ReviewStats EMPTY_STATS = new ReviewStats(0, 0.0);
+
     private final VeterinarioRepository veterinarioRepository;
     private final ClinicaRepository clinicaRepository;
     private final RecensioneRepository recensioneRepository;
     private final Clock clock;
     private final ZoneId zoneId;
+
+    private record ReviewStats(int count, double avg) { }
 
     public ReportClinicheServiceImpl(VeterinarioRepository vetRepo,
                                      ClinicaRepository clinRepo,
@@ -44,28 +47,15 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
     }
 
     @Transactional(readOnly = true)
+    @Override
     public List<ElencoResponseDTO> visualizzaElencoVeterinari() {
-        List<Veterinario> veterinari = veterinarioRepository.findAll();
-        return veterinari.stream()
-                .map(v -> {
-                    double mediaRecensioni = v.getRecensioni().isEmpty() ? 0 :
-                            v.getRecensioni().stream()
-                                    .mapToInt(Recensione::getPunteggio)
-                                    .average()
-                                    .orElse(0);
-
-                    return new ElencoResponseDTO(
-                            v.getId(),
-                            v.getNome(),
-                            v.getCognome(),
-                            v.getClinica().getId(),
-                            v.getClinica().getNome(),
-                            v.getClinica().getIndirizzo(),
-                            v.getClinica().getNumeroTelefono(),
-                            mediaRecensioni
-                    );
-                })
-                .toList();
+        List<ElencoResponseDTO> elenco = veterinarioRepository.findElencoVeterinariConMedia();
+        for (ElencoResponseDTO dto : elenco) {
+            if (dto.getMediaRecensioni() == null) {
+                dto.setMediaRecensioni(0.0);
+            }
+        }
+        return elenco;
     }
 
     @Transactional(readOnly = true)
@@ -84,38 +74,59 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
         LocalTime now = nowZdt.toLocalTime();
 
         List<Clinica> cliniche = clinicaRepository.findAll();
-        return cliniche.stream()
+        List<Clinica> top5 = cliniche.stream()
                 .filter(c -> isClinicaAperta(c, today, now))
                 .map(c -> new AbstractMap.SimpleEntry<>(
                         c, haversineKm(lat, lon, c.getLatitudine(), c.getLongitudine())
                 ))
                 .sorted(Comparator.comparingDouble(Map.Entry::getValue))
                 .limit(5)
-                .map(entry -> {
-                    Clinica c = entry.getKey();
-                    return new InfoClinicheDTO(
-                            c.getId(),
-                            c.getNome(),
-                            c.getIndirizzo(),
-                            c.getNumeroTelefono(),
-                            c.getVeterinario().getId(),
-                            c.getVeterinario().getNome(),
-                            c.getVeterinario().getCognome(),
-                            recensioneRepository.countByVeterinarioId(c.getVeterinario().getId()),
-                            veterinarioRepository.calcolaMediaRecensioniVeterinario(c.getVeterinario().getId()),
-                            c.getLatitudine(),
-                            c.getLongitudine(),
-                            c.getOrariApertura().stream()
-                                    .map(o -> new OrariClinicaResponseDTO(
-                                            o.getGiorno(),
-                                            o.getOrarioApertura(),
-                                            o.getOrarioChiusura(),
-                                            o.getAperto24h()
-                                    ))
-                                    .toList()
-                    );
-                })
+                .map(Map.Entry::getKey)
                 .toList();
+
+        if (top5.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> vetIds = top5.stream()
+                .map(c -> c.getVeterinario().getId())
+                .toList();
+
+        Map<Long, ReviewStats> statsByVetId = new HashMap<>(vetIds.size());
+        for (Object[] row : recensioneRepository.findReviewStatsByVeterinarioIds(vetIds)) {
+            Long vetId = ((Number) row[0]).longValue();
+            int count = ((Number) row[1]).intValue();
+            double avg = ((Number) row[2]).doubleValue();
+            statsByVetId.put(vetId, new ReviewStats(count, avg));
+        }
+
+        return top5.stream()
+                .map(c -> toInfoClinicheDTO(c, statsByVetId.getOrDefault(c.getVeterinario().getId(), EMPTY_STATS)))
+                .toList();
+    }
+
+    private InfoClinicheDTO toInfoClinicheDTO(Clinica c, ReviewStats stats) {
+        return new InfoClinicheDTO(
+                c.getId(),
+                c.getNome(),
+                c.getIndirizzo(),
+                c.getNumeroTelefono(),
+                c.getVeterinario().getId(),
+                c.getVeterinario().getNome(),
+                c.getVeterinario().getCognome(),
+                stats.count(),
+                stats.avg(),
+                c.getLatitudine(),
+                c.getLongitudine(),
+                c.getOrariApertura().stream()
+                        .map(o -> new OrariClinicaResponseDTO(
+                                o.getGiorno(),
+                                o.getOrarioApertura(),
+                                o.getOrarioChiusura(),
+                                o.getAperto24h()
+                        ))
+                        .toList()
+        );
     }
 
     /**

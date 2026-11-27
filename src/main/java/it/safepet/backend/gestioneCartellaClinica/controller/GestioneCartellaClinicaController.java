@@ -99,7 +99,6 @@ public class GestioneCartellaClinicaController {
             @PathVariable Long petId,
             @ModelAttribute VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
         visitaMedicaRequestDTO.setPetId(petId);
-        System.out.println(visitaMedicaRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestioneVisitaMedicaService.creaVisitaMedica(visitaMedicaRequestDTO));
     }
@@ -190,7 +189,6 @@ public class GestioneCartellaClinicaController {
             @PathVariable Long petId,
             @RequestBody PatologiaRequestDTO patologiaRequestDTO) {
         patologiaRequestDTO.setPetId(petId);
-        System.out.println(patologiaRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestionePatologiaService.creaPatologia(patologiaRequestDTO));
     }

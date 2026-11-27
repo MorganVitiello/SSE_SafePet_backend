@@ -108,6 +108,7 @@ public class GestionePetServiceImpl implements GestionePetService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<VisualizzaPetResponseDTO> visualizzaMieiPet() {
         // Recupera l’utente autenticato
         AuthenticatedUser currentUser = AuthContext.getCurrentUser();
@@ -182,12 +183,9 @@ public class GestionePetServiceImpl implements GestionePetService {
         }
 
         //controllo che il pet appartenga al proprietario loggato
-        if (!petRepository.findById(opPet.get().getId()).get().getProprietario().getId().equals(proprietario.getId())) {
+        if (!opPet.get().getProprietario().getId().equals(proprietario.getId())) {
             throw new RuntimeException("Il pet non appartiene all'utente corrente");
         }
-
-        //arrivato qui, se si è un proprietario, e se il pet appartiene ad esso
-        //potrà inserire la nota
 
         NoteProprietario noteProprietario = new NoteProprietario();
         noteProprietario.setTitolo(inserimentoNoteRequestDTO.getTitolo());
@@ -226,19 +224,7 @@ public class GestionePetServiceImpl implements GestionePetService {
             throw new RuntimeException("Accesso negato: il pet non appartiene al proprietario autenticato");
         }
 
-        List<NoteProprietario> noteList = noteProprietarioRepository.findByPetId(petId);
-
-        return noteList.stream()
-                .map(n -> new InserimentoNoteResponseDTO(
-                        n.getId(),
-                        n.getTitolo(),
-                        n.getDescrizione(),
-                        n.getPet().getId(),
-                        n.getPet().getNome(),
-                        n.getPet().getProprietario().getId(),
-                        n.getPet().getProprietario().getNome() + " " + n.getPet().getProprietario().getCognome()
-                ))
-                .toList();
+        return noteProprietarioRepository.findNoteDTOByPetId(petId);
     }
 
     private boolean checkUser(AuthenticatedUser user) {
