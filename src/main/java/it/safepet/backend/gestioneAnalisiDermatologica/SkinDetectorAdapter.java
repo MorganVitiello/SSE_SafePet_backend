@@ -15,7 +15,7 @@ public class SkinDetectorAdapter {
     private final WebClient webClient;
 
     @Autowired
-    public SkinDetectorAdapter(WebClient.Builder webClientBuilder) {
+    public SkinDetectorAdapter(final WebClient.Builder webClientBuilder) {
         this.webClient = webClientBuilder.build();
     }
 
@@ -26,7 +26,7 @@ public class SkinDetectorAdapter {
      * @param formato Il formato dell'immagine (accetta solo MediaType.IMAGE_PNG o MediaType.IMAGE_JPG)
      * @return Un oggetto RisultatoDiagnosiDTO contenente il risultato della diagnosi.
      */
-    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(byte[] image, MediaType formato) {
+    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(final byte[] image, final MediaType formato) {
         return mapResponse(sendRequest(image, formato));
     }
 
@@ -37,17 +37,17 @@ public class SkinDetectorAdapter {
      * @param formato Il formato dell'immagine (accetta solo MediaType.IMAGE_PNG o MediaType.IMAGE_JPG)
      * @return La risposta del servizio in formato String (JSON).
      */
-    public String sendRequest(byte[] image, MediaType formato) {
+    public String sendRequest(final byte[] image, final MediaType formato) {
         final String URL = "http://localhost:8000/predict";
 
-        ByteArrayResource fileAsResource = new ByteArrayResource(image) {
+        final ByteArrayResource fileAsResource = new ByteArrayResource(image) {
             @Override
             public String getFilename() {
                 return formato.equals(MediaType.IMAGE_PNG) ? "image.png" : "image.jpg";
             }
         };
 
-        MultipartBodyBuilder builder = new MultipartBodyBuilder();
+        final MultipartBodyBuilder builder = new MultipartBodyBuilder();
         builder.part("file", fileAsResource)
                 .contentType(formato);
 
@@ -67,8 +67,8 @@ public class SkinDetectorAdapter {
      * @param response La risposta JSON come stringa.
      * @return Un oggetto RisultatoDiagnosiDTO popolato con i dati della risposta.
      */
-    private RisultatoDiagnosiDTO mapResponse(String response) {
-        ObjectMapper mapper = new ObjectMapper();
+    private RisultatoDiagnosiDTO mapResponse(final String response) {
+        final ObjectMapper mapper = new ObjectMapper();
 
         try {
             JsonNode root = mapper.readTree(response);
@@ -76,8 +76,8 @@ public class SkinDetectorAdapter {
                 root = mapper.readTree(root.asText());
             }
 
-            String classe = root.path("class").asText(null);
-            double confidence = root.path("confidence").asDouble(Double.NaN);
+            final String classe = root.path("class").asText(null);
+            final double confidence = root.path("confidence").asDouble(Double.NaN);
 
             if (classe == null || classe.isBlank() || Double.isNaN(confidence)) {
                 return new RisultatoDiagnosiDTO("errore", 0.0);
@@ -85,7 +85,7 @@ public class SkinDetectorAdapter {
 
             return new RisultatoDiagnosiDTO(classe, confidence);
 
-        } catch (Exception e) {
+        } catch (final Exception e) {
             return new RisultatoDiagnosiDTO("errore", 0.0);
         }
     }

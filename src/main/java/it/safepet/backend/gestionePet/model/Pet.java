@@ -83,8 +83,8 @@ public class Pet {
     public Pet() {
     }
 
-    public Pet(String nome, String sesso, String specie, String razza, LocalDate dataNascita,
-               Double peso, String coloreMantello, String microchip, Boolean isSterilizzato, byte[] foto) {
+    public Pet(final String nome, final String sesso, final String specie, final String razza, final LocalDate dataNascita,
+               final Double peso, final String coloreMantello, final String microchip, final Boolean isSterilizzato, final byte[] foto) {
         this.nome = nome;
         this.sesso = sesso;
         this.specie = specie;
@@ -101,7 +101,7 @@ public class Pet {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -109,7 +109,7 @@ public class Pet {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -117,7 +117,7 @@ public class Pet {
         return sesso;
     }
 
-    public void setSesso(String sesso) {
+    public void setSesso(final String sesso) {
         this.sesso = sesso;
     }
 
@@ -125,7 +125,7 @@ public class Pet {
         return specie;
     }
 
-    public void setSpecie(String specie) {
+    public void setSpecie(final String specie) {
         this.specie = specie;
     }
 
@@ -133,7 +133,7 @@ public class Pet {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -141,7 +141,7 @@ public class Pet {
         return razza;
     }
 
-    public void setRazza(String razza) {
+    public void setRazza(final String razza) {
         this.razza = razza;
     }
 
@@ -149,7 +149,7 @@ public class Pet {
         return peso;
     }
 
-    public void setPeso(Double peso) {
+    public void setPeso(final Double peso) {
         this.peso = peso;
     }
 
@@ -157,7 +157,7 @@ public class Pet {
         return coloreMantello;
     }
 
-    public void setColoreMantello(String coloreMantello) {
+    public void setColoreMantello(final String coloreMantello) {
         this.coloreMantello = coloreMantello;
     }
 
@@ -165,7 +165,7 @@ public class Pet {
         return microchip;
     }
 
-    public void setMicrochip(String nMicrochip) {
+    public void setMicrochip(final String nMicrochip) {
         this.microchip = nMicrochip;
     }
 
@@ -173,7 +173,7 @@ public class Pet {
         return isSterilizzato;
     }
 
-    public void setSterilizzato(Boolean sterilizzato) {
+    public void setSterilizzato(final Boolean sterilizzato) {
         isSterilizzato = sterilizzato;
     }
 
@@ -181,7 +181,7 @@ public class Pet {
         return foto;
     }
 
-    public void setFoto(byte[] foto) {
+    public void setFoto(final byte[] foto) {
         this.foto = foto;
     }
 
@@ -189,7 +189,7 @@ public class Pet {
         return proprietario;
     }
 
-    public void setProprietario(Proprietario proprietario) {
+    public void setProprietario(final Proprietario proprietario) {
         this.proprietario = proprietario;
     }
 
@@ -197,7 +197,7 @@ public class Pet {
         return veterinariAssociati;
     }
 
-    public void setVeterinariAssociati(List<Veterinario> veterinariAssociati) {
+    public void setVeterinariAssociati(final List<Veterinario> veterinariAssociati) {
         this.veterinariAssociati = veterinariAssociati;
     }
 
@@ -205,7 +205,7 @@ public class Pet {
         return note;
     }
 
-    public void setNote(List<NoteProprietario> note) {
+    public void setNote(final List<NoteProprietario> note) {
         this.note = note;
     }
 
@@ -213,7 +213,7 @@ public class Pet {
         return linkingCode;
     }
 
-    public void setLinkingCode(LinkingCode linkingCode) {
+    public void setLinkingCode(final LinkingCode linkingCode) {
         this.linkingCode = linkingCode;
     }
 
@@ -221,13 +221,13 @@ public class Pet {
         return recordMedici;
     }
 
-    public void setRecordMedici(List<RecordMedico> recordMedici) {
+    public void setRecordMedici(final List<RecordMedico> recordMedici) {
         this.recordMedici = recordMedici;
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Pet pet)) {
+    public boolean equals(final Object o) {
+        if (!(o instanceof final Pet pet)) {
             return false;
         }
         return Objects.equals(id, pet.id);

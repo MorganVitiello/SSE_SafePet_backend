@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class FilterConfig {
 
     @Bean
-    public FilterRegistrationBean<JwtAuthFilter> jwtAuthFilter(JwtUtil jwtUtil) {
-        FilterRegistrationBean<JwtAuthFilter> registrationBean = new FilterRegistrationBean<>();
+    public FilterRegistrationBean<JwtAuthFilter> jwtAuthFilter(final JwtUtil jwtUtil) {
+        final FilterRegistrationBean<JwtAuthFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(new JwtAuthFilter(jwtUtil));
         registrationBean.addUrlPatterns("/gestioneAmministrativa/*");
         registrationBean.addUrlPatterns("/gestioneCartellaClinica/*");

@@ -4,7 +4,7 @@ param(
 )
 
 # Percorso esatto di JMeter su Windows
-$JmeterCmd = "C:\Users\chiar\Downloads\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat"
+$JmeterCmd = "C:\Users\chiar\Downloads\apache-jmeter-5.6.3\bin\jmeter.bat"
 
 # Verifica eseguibile JMeter
 if (-not (Test-Path -Path $JmeterCmd)) {

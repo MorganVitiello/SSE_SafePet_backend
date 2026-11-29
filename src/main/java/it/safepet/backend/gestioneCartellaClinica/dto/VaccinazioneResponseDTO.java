@@ -24,17 +24,17 @@ public class VaccinazioneResponseDTO {
     }
 
     public VaccinazioneResponseDTO(
-            Long vaccinazioneId,
-            String nomeVaccino,
-            Long petId,
-            Long veterinarioId,
-            String tipologia,
-            LocalDate dataDiSomministrazione,
-            Float doseSomministrata,
-            String viaDiSomministrazione,
-            String effettiCollaterali,
-            LocalDate richiamoPrevisto,
-            String nomeVeterinarioCompleto) {
+            final Long vaccinazioneId,
+            final String nomeVaccino,
+            final Long petId,
+            final Long veterinarioId,
+            final String tipologia,
+            final LocalDate dataDiSomministrazione,
+            final Float doseSomministrata,
+            final String viaDiSomministrazione,
+            final String effettiCollaterali,
+            final LocalDate richiamoPrevisto,
+            final String nomeVeterinarioCompleto) {
 
         this.vaccinazioneId = vaccinazioneId;
         this.nomeVaccino = nomeVaccino;
@@ -53,7 +53,7 @@ public class VaccinazioneResponseDTO {
         return vaccinazioneId;
     }
 
-    public void setVaccinazioneId(Long vaccinazioneId) {
+    public void setVaccinazioneId(final Long vaccinazioneId) {
         this.vaccinazioneId = vaccinazioneId;
     }
 
@@ -61,7 +61,7 @@ public class VaccinazioneResponseDTO {
         return nomeVaccino;
     }
 
-    public void setNomeVaccino(String nomeVaccino) {
+    public void setNomeVaccino(final String nomeVaccino) {
         this.nomeVaccino = nomeVaccino;
     }
 
@@ -69,7 +69,7 @@ public class VaccinazioneResponseDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 
@@ -77,7 +77,7 @@ public class VaccinazioneResponseDTO {
         return veterinarioId;
     }
 
-    public void setVeterinarioId(Long veterinarioId) {
+    public void setVeterinarioId(final Long veterinarioId) {
         this.veterinarioId = veterinarioId;
     }
 
@@ -85,7 +85,7 @@ public class VaccinazioneResponseDTO {
         return tipologia;
     }
 
-    public void setTipologia(String tipologia) {
+    public void setTipologia(final String tipologia) {
         this.tipologia = tipologia;
     }
 
@@ -93,7 +93,7 @@ public class VaccinazioneResponseDTO {
         return dataDiSomministrazione;
     }
 
-    public void setDataDiSomministrazione(LocalDate dataDiSomministrazione) {
+    public void setDataDiSomministrazione(final LocalDate dataDiSomministrazione) {
         this.dataDiSomministrazione = dataDiSomministrazione;
     }
 
@@ -101,7 +101,7 @@ public class VaccinazioneResponseDTO {
         return doseSomministrata;
     }
 
-    public void setDoseSomministrata(Float doseSomministrata) {
+    public void setDoseSomministrata(final Float doseSomministrata) {
         this.doseSomministrata = doseSomministrata;
     }
 
@@ -109,7 +109,7 @@ public class VaccinazioneResponseDTO {
         return viaDiSomministrazione;
     }
 
-    public void setViaDiSomministrazione(String viaDiSomministrazione) {
+    public void setViaDiSomministrazione(final String viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
@@ -117,7 +117,7 @@ public class VaccinazioneResponseDTO {
         return effettiCollaterali;
     }
 
-    public void setEffettiCollaterali(String effettiCollaterali) {
+    public void setEffettiCollaterali(final String effettiCollaterali) {
         this.effettiCollaterali = effettiCollaterali;
     }
 
@@ -125,7 +125,7 @@ public class VaccinazioneResponseDTO {
         return richiamoPrevisto;
     }
 
-    public void setRichiamoPrevisto(LocalDate richiamoPrevisto) {
+    public void setRichiamoPrevisto(final LocalDate richiamoPrevisto) {
         this.richiamoPrevisto = richiamoPrevisto;
     }
 
@@ -133,11 +133,11 @@ public class VaccinazioneResponseDTO {
         return nomeVeterinarioCompleto;
     }
 
-    public void setNomeVeterinarioCompleto(String nomeVeterinarioCompleto) {
+    public void setNomeVeterinarioCompleto(final String nomeVeterinarioCompleto) {
         this.nomeVeterinarioCompleto = nomeVeterinarioCompleto;
     }
 
-    public static VaccinazioneResponseDTO from(Vaccinazione vaccinazione) {
+    public static VaccinazioneResponseDTO from(final Vaccinazione vaccinazione) {
         return new VaccinazioneResponseDTO(
                 vaccinazione.getId(),
                 vaccinazione.getNome(),

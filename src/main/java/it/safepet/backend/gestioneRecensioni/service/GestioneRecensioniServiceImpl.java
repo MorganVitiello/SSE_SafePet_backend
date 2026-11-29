@@ -34,34 +34,34 @@ public class GestioneRecensioniServiceImpl implements GestioneRecensioniService 
     VisitaMedicaRepository visitaMedicaRepository;
 
     @Transactional
-    public RecensioneResponseDTO creaRecensione(Long idVeterinario, @Valid NewRecensioneDTO newRecensioneDTO) throws Exception {
+    public RecensioneResponseDTO creaRecensione(final Long idVeterinario, @Valid final NewRecensioneDTO newRecensioneDTO) throws Exception {
 
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null || !Role.PROPRIETARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
 
-        Proprietario proprietario = proprietarioRepository
+        final Proprietario proprietario = proprietarioRepository
                 .findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Proprietario non trovato"));
 
 
-        Veterinario veterinario = veterinarioRepository.findById(idVeterinario)
+        final Veterinario veterinario = veterinarioRepository.findById(idVeterinario)
                 .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
         // Controlla che non esista già una recensione per questo veterinario da questo proprietario
-        boolean esisteGia = recensioneRepository.existsByVeterinarioAndProprietario(veterinario, proprietario);
+        final boolean esisteGia = recensioneRepository.existsByVeterinarioAndProprietario(veterinario, proprietario);
         if (esisteGia) {
             throw new IllegalStateException("Hai già lasciato una recensione per questo veterinario");
         }
 
-        Recensione recensione = new Recensione();
+        final Recensione recensione = new Recensione();
         recensione.setPunteggio(newRecensioneDTO.getPunteggio());
         recensione.setDescrizione(newRecensioneDTO.getDescrizione());
         recensione.setVeterinario(veterinario);
         recensione.setProprietario(proprietario);
 
-        Recensione saved = recensioneRepository.save(recensione);
+        final Recensione saved = recensioneRepository.save(recensione);
 
         return new RecensioneResponseDTO(
                 saved.getId(),

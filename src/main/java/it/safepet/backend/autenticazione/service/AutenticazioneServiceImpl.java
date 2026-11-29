@@ -29,26 +29,26 @@ public class AutenticazioneServiceImpl implements AutenticazioneService {
     private JwtUtil jwtUtil;
 
     @Override
-    public AuthResponseDTO login(@Valid LoginRequestDTO loginRequestDTO) {
+    public AuthResponseDTO login(@Valid final LoginRequestDTO loginRequestDTO) {
         // Cerca tra i proprietari
-        var proprietarioOpt = proprietarioRepository.findByEmail(loginRequestDTO.getEmail());
+        final var proprietarioOpt = proprietarioRepository.findByEmail(loginRequestDTO.getEmail());
         if (proprietarioOpt.isPresent()) {
-            var proprietario = proprietarioOpt.get();
+            final var proprietario = proprietarioOpt.get();
             if (!passwordEncoder.matches(loginRequestDTO.getPassword(), proprietario.getPassword())) {
                 throw new UnauthorizedException("Credenziali non valide: password errata.");
             }
-            String token = jwtUtil.generateToken(proprietario.getId(), proprietario.getEmail(), Role.PROPRIETARIO);
+            final String token = jwtUtil.generateToken(proprietario.getId(), proprietario.getEmail(), Role.PROPRIETARIO);
             return new AuthResponseDTO(token, proprietario.getId(), proprietario.getEmail(), Role.PROPRIETARIO);
         }
 
         // Cerca tra i veterinari
-        var veterinarioOpt = veterinarioRepository.findByEmail(loginRequestDTO.getEmail());
+        final var veterinarioOpt = veterinarioRepository.findByEmail(loginRequestDTO.getEmail());
         if (veterinarioOpt.isPresent()) {
-            var veterinario = veterinarioOpt.get();
+            final var veterinario = veterinarioOpt.get();
             if (!passwordEncoder.matches(loginRequestDTO.getPassword(), veterinario.getPassword())) {
                 throw new UnauthorizedException("Credenziali non valide: password errata.");
             }
-            String token = jwtUtil.generateToken(veterinario.getId(), veterinario.getEmail(), Role.VETERINARIO);
+            final String token = jwtUtil.generateToken(veterinario.getId(), veterinario.getEmail(), Role.VETERINARIO);
             return new AuthResponseDTO(token, veterinario.getId(), veterinario.getEmail(), Role.VETERINARIO);
         }
 

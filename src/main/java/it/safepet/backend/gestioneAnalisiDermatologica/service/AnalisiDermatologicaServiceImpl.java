@@ -20,7 +20,7 @@ public class AnalisiDermatologicaServiceImpl implements AnalisiDermatologicaServ
     private ProprietarioRepository proprietarioRepository;
 
     @Autowired
-    public AnalisiDermatologicaServiceImpl(SkinDetectorAdapter skinDetectorAdapter) {
+    public AnalisiDermatologicaServiceImpl(final SkinDetectorAdapter skinDetectorAdapter) {
         this.skinDetectorAdapter = skinDetectorAdapter;
     }
 
@@ -44,21 +44,21 @@ public class AnalisiDermatologicaServiceImpl implements AnalisiDermatologicaServ
      *                                  o il formato non è supportato.
      */
     @Override
-    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(byte[] image) {
+    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(final byte[] image) {
 
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null || !Role.PROPRIETARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
 
         // Verifica che il proprietario esista nel DB
-        boolean esisteProprietario = proprietarioRepository.existsById(currentUser.getId());
+        final boolean esisteProprietario = proprietarioRepository.existsById(currentUser.getId());
         if (!esisteProprietario) {
             throw new RuntimeException("Proprietario non trovato");
         }
 
         validaDimensioneImmagine(image);
-        MediaType formato = individuaFormatoImmagine(image);
+        final MediaType formato = individuaFormatoImmagine(image);
         return skinDetectorAdapter.avviaAnalisiDermatologica(image, formato);
     }
 
@@ -68,7 +68,7 @@ public class AnalisiDermatologicaServiceImpl implements AnalisiDermatologicaServ
      * @param image L'immagine in formato byte array.
      * @throws IllegalArgumentException Se l'immagine è null, vuota o supera 10 MB.
      */
-    private void validaDimensioneImmagine(byte[] image) {
+    private void validaDimensioneImmagine(final byte[] image) {
         if (image == null || image.length == 0) {
             throw new IllegalArgumentException("Immagine non valida: il contenuto è vuoto o non presente.");
         }
@@ -89,7 +89,7 @@ public class AnalisiDermatologicaServiceImpl implements AnalisiDermatologicaServ
      * @return Il MediaType rilevato (IMAGE_PNG o IMAGE_JPEG).
      * @throws IllegalArgumentException Se il formato dell'immagine non è supportato.
      */
-    private MediaType individuaFormatoImmagine(byte[] image) {
+    private MediaType individuaFormatoImmagine(final byte[] image) {
         if (image.length >= 4) {
             if (image[0] == (byte) 0x89 &&
                     image[1] == (byte) 0x50 &&

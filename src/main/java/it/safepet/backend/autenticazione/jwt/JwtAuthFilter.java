@@ -17,12 +17,12 @@ public class JwtAuthFilter extends HttpFilter {
 
     private final JwtUtil jwtUtil;
 
-    public JwtAuthFilter(JwtUtil jwtUtil) {
+    public JwtAuthFilter(final JwtUtil jwtUtil) {
         this.jwtUtil = jwtUtil;
     }
 
     @Override
-    protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+    protected void doFilter(final HttpServletRequest request, final HttpServletResponse response, final FilterChain chain)
             throws IOException, ServletException {
 
         // Evita di bloccare le richieste CORS preflight
@@ -33,23 +33,23 @@ public class JwtAuthFilter extends HttpFilter {
         }
 
         // Estrai header Authorization
-        String authHeader = request.getHeader("Authorization");
+        final String authHeader = request.getHeader("Authorization");
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing or invalid Authorization header");
             return;
         }
 
-        String token = authHeader.substring(7);
+        final String token = authHeader.substring(7);
 
         // Singolo parsing crittografico del token e validazione dei claim
         final Long userId;
         final String email;
         final Role role;
         try {
-            Claims claims = jwtUtil.extractAllClaims(token);
+            final Claims claims = jwtUtil.extractAllClaims(token);
             userId = claims.get("id", Long.class);
             email = claims.get("email", String.class);
-            String roleStr = claims.get("role", String.class);
+            final String roleStr = claims.get("role", String.class);
             if (userId == null || email == null || roleStr == null) {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or expired token");
                 return;

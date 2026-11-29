@@ -48,7 +48,7 @@ public class GestioneUtenteController {
      */
     @PostMapping("/registraProprietario")
     public ResponseEntity<Void> registrazioneProprietario(
-            @RequestBody RegistrazioneProprietarioRequestDTO registrazioneDTO) {
+            @RequestBody final RegistrazioneProprietarioRequestDTO registrazioneDTO) {
         gestioneUtenteService.registraProprietario(registrazioneDTO);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
@@ -111,8 +111,8 @@ public class GestioneUtenteController {
      *         con tutte le informazioni anagrafiche, cliniche e di recensioni del veterinario
      */
     @GetMapping("/visualizzaDettagliVeterinari/{vetId}")
-    public ResponseEntity<VisualizzaDettagliVeterinariResponseDTO> visualizzaDettagliVeterinari(@PathVariable Long vetId) {
-        VisualizzaDettagliVeterinariResponseDTO dettagliVeterinario = gestioneUtenteService.visualizzaDettagliVeterinari(vetId);
+    public ResponseEntity<VisualizzaDettagliVeterinariResponseDTO> visualizzaDettagliVeterinari(@PathVariable final Long vetId) {
+        final VisualizzaDettagliVeterinariResponseDTO dettagliVeterinario = gestioneUtenteService.visualizzaDettagliVeterinari(vetId);
         return ResponseEntity.ok(dettagliVeterinario);
     }
 
@@ -129,7 +129,7 @@ public class GestioneUtenteController {
      */
     @GetMapping("/visualizzaProfiloProprietario")
     public ResponseEntity<ProfiloProprietarioResponseDTO> visualizzaProfiloProprietario() {
-        ProfiloProprietarioResponseDTO profilo = gestioneUtenteService.visualizzaProfiloProprietario();
+        final ProfiloProprietarioResponseDTO profilo = gestioneUtenteService.visualizzaProfiloProprietario();
         return ResponseEntity.ok(profilo);
     }
 }

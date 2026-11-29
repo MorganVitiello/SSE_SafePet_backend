@@ -37,7 +37,7 @@ public class NoteProprietario {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -45,7 +45,7 @@ public class NoteProprietario {
         return titolo;
     }
 
-    public void setTitolo(String titolo) {
+    public void setTitolo(final String titolo) {
         this.titolo = titolo;
     }
 
@@ -53,7 +53,7 @@ public class NoteProprietario {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -61,7 +61,7 @@ public class NoteProprietario {
         return pet;
     }
 
-    public void setPet(Pet pet) {
+    public void setPet(final Pet pet) {
         this.pet = pet;
     }
 }

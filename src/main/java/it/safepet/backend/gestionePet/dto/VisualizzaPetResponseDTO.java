@@ -13,7 +13,7 @@ public class VisualizzaPetResponseDTO {
 
 
 
-    public VisualizzaPetResponseDTO(Long id, String nome, String specie, String sesso, byte[] foto, LocalDate dataNascita ) {
+    public VisualizzaPetResponseDTO(final Long id, final String nome, final String specie, final String sesso, final byte[] foto, final LocalDate dataNascita ) {
         this.id = id;
         this.nome = nome;
         this.specie = specie;
@@ -26,22 +26,22 @@ public class VisualizzaPetResponseDTO {
 
     // Getters e Setters
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public void setId(final Long id) { this.id = id; }
 
     public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public void setNome(final String nome) { this.nome = nome; }
 
     public String getSesso() { return sesso; }
-    public void setSesso(String sesso) { this.sesso = sesso; }
+    public void setSesso(final String sesso) { this.sesso = sesso; }
 
     public String getFotoBase64() { return fotoBase64; }
-    public void setFotoBase64(String fotoBase64) { this.fotoBase64 = fotoBase64; }
+    public void setFotoBase64(final String fotoBase64) { this.fotoBase64 = fotoBase64; }
 
     public String getSpecie() { return specie; }
-    public void setSpecie(String specie) { this.specie = specie; }
+    public void setSpecie(final String specie) { this.specie = specie; }
 
     public LocalDate getDataNascita() { return dataNascita; }
-    public void setDataNascita(LocalDate dataNascita) { this.dataNascita = dataNascita; }
+    public void setDataNascita(final LocalDate dataNascita) { this.dataNascita = dataNascita; }
 
 }
 

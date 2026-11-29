@@ -21,9 +21,9 @@ public class JwtUtil {
     private final JwtParser jwtParser = Jwts.parserBuilder().setSigningKey(key).build();
 
     // Generazione token con informazioni extra
-    public String generateToken(Long id, String email, Role role) {
-        Date now = new Date();
-        Date expiry = new Date(now.getTime() + EXPIRATION_MS);
+    public String generateToken(final Long id, final String email, final Role role) {
+        final Date now = new Date();
+        final Date expiry = new Date(now.getTime() + EXPIRATION_MS);
 
         return Jwts.builder()
                 .setSubject(email)
@@ -38,7 +38,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    public boolean validateToken(String token) {
+    public boolean validateToken(final String token) {
         try {
             jwtParser.parseClaimsJws(token);
             return true;
@@ -48,25 +48,25 @@ public class JwtUtil {
     }
 
     // Estrae i claims
-    public Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(final String token) {
         return jwtParser.parseClaimsJws(token).getBody();
     }
 
     // Recupera dati singoli
-    public Long getId(String token) {
+    public Long getId(final String token) {
         return extractAllClaims(token).get("id", Long.class);
     }
 
-    public String getEmail(String token) {
+    public String getEmail(final String token) {
         return extractAllClaims(token).get("email", String.class);
     }
 
-    public Role getRole(String token) {
-        String roleStr = extractAllClaims(token).get("role", String.class);
+    public Role getRole(final String token) {
+        final String roleStr = extractAllClaims(token).get("role", String.class);
         return Role.valueOf(roleStr); // converte stringa in enum
     }
 
-    public boolean isExpired(String token) {
+    public boolean isExpired(final String token) {
         return extractAllClaims(token).getExpiration().before(new Date());
     }
 }

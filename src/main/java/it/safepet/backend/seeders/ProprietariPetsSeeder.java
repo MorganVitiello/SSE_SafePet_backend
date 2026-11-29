@@ -29,14 +29,14 @@ public class ProprietariPetsSeeder implements CommandLineRunner {
     @Value("${app.db.seeder.reset:false}")
     private boolean resetDatabase;
 
-    public ProprietariPetsSeeder(ProprietarioRepository proprietarioRepository, PasswordEncoder passwordEncoder) {
+    public ProprietariPetsSeeder(final ProprietarioRepository proprietarioRepository, final PasswordEncoder passwordEncoder) {
         this.proprietarioRepository = proprietarioRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     @Transactional
-    public void run(String... args) throws Exception {
+    public void run(final String... args) throws Exception {
         if (!seedEnabled) {
             System.out.println("Seeder Proprietari disabilitato.");
             return;
@@ -48,7 +48,7 @@ public class ProprietariPetsSeeder implements CommandLineRunner {
         }
 
         if (proprietarioRepository.count() == 0) {
-            ArrayList<Proprietario> proprietari =  new ArrayList<>() {{
+            final ArrayList<Proprietario> proprietari =  new ArrayList<>() {{
                 add(new Proprietario("Gianni", "Angel", LocalDate.of(1970, 12, 25), "M",
                         "gianniangel99@example.com", passwordEncoder.encode("Password123"), "3333333333", "Via Roma 16"));
                 add(new Proprietario("Maria", "Rossi", LocalDate.of(1985, 3, 14), "F",
@@ -61,7 +61,7 @@ public class ProprietariPetsSeeder implements CommandLineRunner {
                         "paolo.neri@example.com", passwordEncoder.encode("NeriP1975"), "3485566778", "Via Napoli 10"));
             }};
 
-            ArrayList<Pet> pets = new ArrayList<>() {{
+            final ArrayList<Pet> pets = new ArrayList<>() {{
                 add(new Pet("Rocky", "M", "Cane", "Golden Retrivier", LocalDate.of(2020, 4, 5), 28.5,
                         "Marrone Chiaro", "985112003457890", true, loadImage("images/dog1.jpg")));
                 add(new Pet("Luna", "F", "Cane", "Beagle", LocalDate.of(2019, 9, 22), 9.4,
@@ -84,10 +84,11 @@ public class ProprietariPetsSeeder implements CommandLineRunner {
                         "Marrone", "985112003457899", true, loadImage("images/rabbit2.jpg")));
             }};
 
-            for (int i = 0; i < proprietari.size(); i++) {
-                Proprietario p = proprietari.get(i);
-                Pet pet1 = pets.get(i * 2);
-                Pet pet2 = pets.get(i * 2 + 1);
+            final int proprietariSize = proprietari.size();
+            for (int i = 0; i < proprietariSize; ++i) {
+                final Proprietario p = proprietari.get(i);
+                final Pet pet1 = pets.get(i * 2);
+                final Pet pet2 = pets.get(i * 2 + 1);
                 pet1.setProprietario(p);
                 pet2.setProprietario(p);
                 p.getPets().add(pet1);
@@ -98,12 +99,12 @@ public class ProprietariPetsSeeder implements CommandLineRunner {
         }
     }
 
-    private byte[] loadImage(String path) {
-        ClassPathResource imgFile = new ClassPathResource(path);
+    private byte[] loadImage(final String path) {
+        final ClassPathResource imgFile = new ClassPathResource(path);
 
         try (InputStream inputStream = imgFile.getInputStream()) {
             return FileCopyUtils.copyToByteArray(inputStream);
-        } catch (IOException e) {
+        } catch (final IOException e) {
             System.err.println("⚠️  Impossibile caricare immagine: " + path + " → " + e.getMessage());
             return null;
         }

@@ -19,9 +19,9 @@ public class ProfiloProprietarioResponseDTO {
     public ProfiloProprietarioResponseDTO() {
     }
 
-    public ProfiloProprietarioResponseDTO(Long id, String nome, String cognome, String email,
-                                          String numeroTelefono, LocalDate dataNascita, String genere,
-                                          String indirizzoDomicilio, List<PetResponseDTO> pets) {
+    public ProfiloProprietarioResponseDTO(final Long id, final String nome, final String cognome, final String email,
+                                          final String numeroTelefono, final LocalDate dataNascita, final String genere,
+                                          final String indirizzoDomicilio, final List<PetResponseDTO> pets) {
         this.id = id;
         this.nome = nome;
         this.cognome = cognome;
@@ -37,7 +37,7 @@ public class ProfiloProprietarioResponseDTO {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -45,7 +45,7 @@ public class ProfiloProprietarioResponseDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -53,7 +53,7 @@ public class ProfiloProprietarioResponseDTO {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -61,7 +61,7 @@ public class ProfiloProprietarioResponseDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -69,7 +69,7 @@ public class ProfiloProprietarioResponseDTO {
         return numeroTelefono;
     }
 
-    public void setNumeroTelefono(String numeroTelefono) {
+    public void setNumeroTelefono(final String numeroTelefono) {
         this.numeroTelefono = numeroTelefono;
     }
 
@@ -77,7 +77,7 @@ public class ProfiloProprietarioResponseDTO {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -85,7 +85,7 @@ public class ProfiloProprietarioResponseDTO {
         return genere;
     }
 
-    public void setGenere(String genere) {
+    public void setGenere(final String genere) {
         this.genere = genere;
     }
 
@@ -93,7 +93,7 @@ public class ProfiloProprietarioResponseDTO {
         return indirizzoDomicilio;
     }
 
-    public void setIndirizzoDomicilio(String indirizzoDomicilio) {
+    public void setIndirizzoDomicilio(final String indirizzoDomicilio) {
         this.indirizzoDomicilio = indirizzoDomicilio;
     }
 
@@ -101,7 +101,7 @@ public class ProfiloProprietarioResponseDTO {
         return pets;
     }
 
-    public void setPets(List<PetResponseDTO> pets) {
+    public void setPets(final List<PetResponseDTO> pets) {
         this.pets = pets;
     }
 }

@@ -11,7 +11,7 @@ public class ProprietarioResponseDTO {
     public ProprietarioResponseDTO() {
     }
 
-    public ProprietarioResponseDTO(String nome, String cognome, String email, String telefono, String indirizzo) {
+    public ProprietarioResponseDTO(final String nome, final String cognome, final String email, final String telefono, final String indirizzo) {
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
@@ -23,7 +23,7 @@ public class ProprietarioResponseDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -31,7 +31,7 @@ public class ProprietarioResponseDTO {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -39,7 +39,7 @@ public class ProprietarioResponseDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -47,7 +47,7 @@ public class ProprietarioResponseDTO {
         return telefono;
     }
 
-    public void setTelefono(String telefono) {
+    public void setTelefono(final String telefono) {
         this.telefono = telefono;
     }
 
@@ -55,7 +55,7 @@ public class ProprietarioResponseDTO {
         return indirizzo;
     }
 
-    public void setIndirizzo(String indirizzo) {
+    public void setIndirizzo(final String indirizzo) {
         this.indirizzo = indirizzo;
     }
 }

@@ -41,16 +41,16 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
 
     @Override
     @Transactional
-    public VisitaMedicaResponseDTO creaVisitaMedica(VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public VisitaMedicaResponseDTO creaVisitaMedica(final VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null || !Role.VETERINARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
-        Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+        final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
-        Optional<Pet> opPet = petRepository.findById(visitaMedicaRequestDTO.getPetId());
+        final Optional<Pet> opPet = petRepository.findById(visitaMedicaRequestDTO.getPetId());
         if (opPet.isEmpty()) {
             throw new RuntimeException("Pet non trovato");
         }
@@ -59,15 +59,15 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
             throw new RuntimeException("Il pet non è un paziente del veterinario");
         }
 
-        LocalDate dataVisita = visitaMedicaRequestDTO.getData();
+        final LocalDate dataVisita = visitaMedicaRequestDTO.getData();
 
         if (dataVisita.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La data della visita non può essere futura.");
         }
 
-        MultipartFile referto = getMultipartFile(visitaMedicaRequestDTO);
+        final MultipartFile referto = getMultipartFile(visitaMedicaRequestDTO);
 
-        VisitaMedica visitaMedica;
+        final VisitaMedica visitaMedica;
         try {
             visitaMedica = new VisitaMedica();
             visitaMedica.setVeterinario(veterinario);
@@ -78,14 +78,14 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
             if (referto != null) {
                 visitaMedica.setReferto(visitaMedicaRequestDTO.getReferto().getBytes());
             }
-        } catch (IOException e) {
+        } catch (final IOException e) {
             throw new RuntimeException("Errore di apertura file");
         }
 
-        VisitaMedica newVisitaMedica = visitaMedicaRepository.save(visitaMedica);
+        final VisitaMedica newVisitaMedica = visitaMedicaRepository.save(visitaMedica);
 
 
-        VisitaMedicaResponseDTO visitaMedicaResponseDTO = new VisitaMedicaResponseDTO(
+        final VisitaMedicaResponseDTO visitaMedicaResponseDTO = new VisitaMedicaResponseDTO(
                 newVisitaMedica.getId(),
                 newVisitaMedica.getNome(),
                 newVisitaMedica.getPet().getId(),
@@ -102,8 +102,8 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
         return visitaMedicaResponseDTO;
     }
 
-    private static MultipartFile getMultipartFile(VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
-        MultipartFile referto = visitaMedicaRequestDTO.getReferto();
+    private static MultipartFile getMultipartFile(final VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
+        final MultipartFile referto = visitaMedicaRequestDTO.getReferto();
 
         if (referto != null) {
             if (!"application/pdf".equals(referto.getContentType())) {
@@ -122,16 +122,16 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
     }
 
     @Override
-    public byte[] leggiPFD(Long id) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public byte[] leggiPFD(final Long id) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
-        Optional<Pet> opPet = petRepository.findById(visitaMedicaRepository.findById(id).get().getPet().getId());
+        final Optional<Pet> opPet = petRepository.findById(visitaMedicaRepository.findById(id).get().getPet().getId());
         if (opPet.isEmpty()) {
             throw new RuntimeException("Pet non trovato");
         }
 
         if (currentUser.getRole().equals(Role.VETERINARIO)) {
-            Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+            final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                     .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
             if (!petRepository.verificaAssociazionePetVeterinario(opPet.get().getId(), veterinario.getId())) {
@@ -140,7 +140,7 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
         } //controllo se il veterinario esiste, e se il pet è suo paziente
 
         if (currentUser.getRole().equals(Role.PROPRIETARIO)) {
-            Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
+            final Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
                     .orElseThrow(() -> new RuntimeException("Proprietario non trovato"));
 
             if (!petRepository.findById(opPet.get().getId()).get().getProprietario().getId().equals(proprietario.getId())) {
@@ -152,7 +152,7 @@ public class GestioneVisitaMedicaServiceImpl implements GestioneVisitaMedicaServ
         //arrivato qui, se si è un veterinario, il cui pet è suo paziente oppure
         //se si è il proprietario del pet, si può procedere per scaricare il pdf
 
-        Optional<VisitaMedica> visitaMedica = visitaMedicaRepository.findById(id);
+        final Optional<VisitaMedica> visitaMedica = visitaMedicaRepository.findById(id);
         if (visitaMedica.isEmpty()) {
             throw new RuntimeException("Visita non trovata");
         }

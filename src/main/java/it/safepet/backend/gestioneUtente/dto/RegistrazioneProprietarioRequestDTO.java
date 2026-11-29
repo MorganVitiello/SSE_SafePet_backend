@@ -47,10 +47,10 @@ public class RegistrazioneProprietarioRequestDTO {
     @Pattern(regexp = "^[MFAmfa]$", message = "Il genere deve essere: M (maschio), F (femmina) o A (altro)")
     private String genere;
 
-    public RegistrazioneProprietarioRequestDTO(String nome, String cognome, String email, 
-                                               String password, String confermaPassword, 
-                                               String numeroTelefono, LocalDate dataNascita,
-                                               String indirizzoDomicilio, String genere) {
+    public RegistrazioneProprietarioRequestDTO(final String nome, final String cognome, final String email,
+                                               final String password, final String confermaPassword,
+                                               final String numeroTelefono, final LocalDate dataNascita,
+                                               final String indirizzoDomicilio, final String genere) {
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
@@ -66,7 +66,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -74,7 +74,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -82,7 +82,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -90,7 +90,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 
@@ -98,7 +98,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return confermaPassword;
     }
 
-    public void setConfermaPassword(String confermaPassword) {
+    public void setConfermaPassword(final String confermaPassword) {
         this.confermaPassword = confermaPassword;
     }
 
@@ -106,7 +106,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return numeroTelefono;
     }
 
-    public void setNumeroTelefono(String numeroTelefono) {
+    public void setNumeroTelefono(final String numeroTelefono) {
         this.numeroTelefono = numeroTelefono;
     }
 
@@ -114,7 +114,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -122,7 +122,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return indirizzoDomicilio;
     }
 
-    public void setIndirizzoDomicilio(String indirizzoDomicilio) {
+    public void setIndirizzoDomicilio(final String indirizzoDomicilio) {
         this.indirizzoDomicilio = indirizzoDomicilio;
     }
 
@@ -130,7 +130,7 @@ public class RegistrazioneProprietarioRequestDTO {
         return genere;
     }
 
-    public void setGenere(String genere) {
+    public void setGenere(final String genere) {
         this.genere = genere;
     }
 }

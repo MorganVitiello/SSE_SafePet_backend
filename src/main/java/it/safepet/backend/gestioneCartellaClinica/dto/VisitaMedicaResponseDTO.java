@@ -19,9 +19,9 @@ public class VisitaMedicaResponseDTO {
     public VisitaMedicaResponseDTO() {
     }
 
-    public VisitaMedicaResponseDTO(Long visitaMedicaId, String nome, Long petId, Long veterinarioId,
-                                   String descrizione, String nomeCompletoVeterinario, String nomePet,
-                                   LocalDate data) {
+    public VisitaMedicaResponseDTO(final Long visitaMedicaId, final String nome, final Long petId, final Long veterinarioId,
+                                   final String descrizione, final String nomeCompletoVeterinario, final String nomePet,
+                                   final LocalDate data) {
         this.visitaMedicaId = visitaMedicaId;
         this.nome = nome;
         this.petId = petId;
@@ -36,7 +36,7 @@ public class VisitaMedicaResponseDTO {
         return visitaMedicaId;
     }
 
-    public void setVisitaMedicaId(Long visitaMedicaId) {
+    public void setVisitaMedicaId(final Long visitaMedicaId) {
         this.visitaMedicaId = visitaMedicaId;
     }
 
@@ -44,7 +44,7 @@ public class VisitaMedicaResponseDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -52,7 +52,7 @@ public class VisitaMedicaResponseDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 
@@ -60,7 +60,7 @@ public class VisitaMedicaResponseDTO {
         return veterinarioId;
     }
 
-    public void setVeterinarioId(Long veterinarioId) {
+    public void setVeterinarioId(final Long veterinarioId) {
         this.veterinarioId = veterinarioId;
     }
 
@@ -68,7 +68,7 @@ public class VisitaMedicaResponseDTO {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -76,7 +76,7 @@ public class VisitaMedicaResponseDTO {
         return nomeCompletoVeterinario;
     }
 
-    public void setNomeCompletoVeterinario(String nomeCompletoVeterinario) {
+    public void setNomeCompletoVeterinario(final String nomeCompletoVeterinario) {
         this.nomeCompletoVeterinario = nomeCompletoVeterinario;
     }
 
@@ -84,7 +84,7 @@ public class VisitaMedicaResponseDTO {
         return nomePet;
     }
 
-    public void setNomePet(String nomePet) {
+    public void setNomePet(final String nomePet) {
         this.nomePet = nomePet;
     }
 
@@ -92,7 +92,7 @@ public class VisitaMedicaResponseDTO {
         return data;
     }
 
-    public void setData(LocalDate data) {
+    public void setData(final LocalDate data) {
         this.data = data;
     }
 
@@ -100,12 +100,12 @@ public class VisitaMedicaResponseDTO {
         return isPresentReferto;
     }
 
-    public void setPresentReferto(boolean presentReferto) {
+    public void setPresentReferto(final boolean presentReferto) {
         isPresentReferto = presentReferto;
     }
 
-    public static VisitaMedicaResponseDTO from(VisitaMedica visita) {
-        VisitaMedicaResponseDTO dto = new VisitaMedicaResponseDTO(
+    public static VisitaMedicaResponseDTO from(final VisitaMedica visita) {
+        final VisitaMedicaResponseDTO dto = new VisitaMedicaResponseDTO(
                 visita.getId(),
                 visita.getNome(),
                 visita.getPet().getId(),

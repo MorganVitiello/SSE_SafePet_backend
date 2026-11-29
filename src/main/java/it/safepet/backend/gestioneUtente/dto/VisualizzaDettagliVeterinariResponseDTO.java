@@ -27,15 +27,15 @@ public class VisualizzaDettagliVeterinariResponseDTO {
     private List<RecensioneResponseDTO> listaRecensioniVeterinario;
     private Double mediaRecensione;
 
-    public VisualizzaDettagliVeterinariResponseDTO(Long idVeterinario, String nomeVeterinario, String cognome,
-                                                   LocalDate dataNascita, String genere, String email,
-                                                   String numeroTelefonoVeterinario, String specializzazioniAnimali,
-                                                   Long idClinica, String nomeClinica, String indirizzoClinica,
-                                                   String numeroTelefonoClinica, Double latitudineClinica,
-                                                   Double longitudineClinica,
-                                                   List<OrariClinicaResponseDTO> orarioDiAperturaClinica,
-                                                   List<RecensioneResponseDTO> listaRecensioniVeterinario,
-                                                   Double mediaRecensione) {
+    public VisualizzaDettagliVeterinariResponseDTO(final Long idVeterinario, final String nomeVeterinario, final String cognome,
+                                                   final LocalDate dataNascita, final String genere, final String email,
+                                                   final String numeroTelefonoVeterinario, final String specializzazioniAnimali,
+                                                   final Long idClinica, final String nomeClinica, final String indirizzoClinica,
+                                                   final String numeroTelefonoClinica, final Double latitudineClinica,
+                                                   final Double longitudineClinica,
+                                                   final List<OrariClinicaResponseDTO> orarioDiAperturaClinica,
+                                                   final List<RecensioneResponseDTO> listaRecensioniVeterinario,
+                                                   final Double mediaRecensione) {
         this.idVeterinario = idVeterinario;
         this.nomeVeterinario = nomeVeterinario;
         this.cognome = cognome;
@@ -59,7 +59,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return idVeterinario;
     }
 
-    public void setIdVeterinario(Long idVeterinario) {
+    public void setIdVeterinario(final Long idVeterinario) {
         this.idVeterinario = idVeterinario;
     }
 
@@ -67,7 +67,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return nomeVeterinario;
     }
 
-    public void setNomeVeterinario(String nomeVeterinario) {
+    public void setNomeVeterinario(final String nomeVeterinario) {
         this.nomeVeterinario = nomeVeterinario;
     }
 
@@ -75,7 +75,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -83,7 +83,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -91,7 +91,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return genere;
     }
 
-    public void setGenere(String genere) {
+    public void setGenere(final String genere) {
         this.genere = genere;
     }
 
@@ -99,7 +99,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -107,7 +107,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return numeroTelefonoVeterinario;
     }
 
-    public void setNumeroTelefonoVeterinario(String numeroTelefonoVeterinario) {
+    public void setNumeroTelefonoVeterinario(final String numeroTelefonoVeterinario) {
         this.numeroTelefonoVeterinario = numeroTelefonoVeterinario;
     }
 
@@ -115,7 +115,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return specializzazioniAnimali;
     }
 
-    public void setSpecializzazioniAnimali(String specializzazioniAnimali) {
+    public void setSpecializzazioniAnimali(final String specializzazioniAnimali) {
         this.specializzazioniAnimali = specializzazioniAnimali;
     }
 
@@ -123,7 +123,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return idClinica;
     }
 
-    public void setIdClinica(Long idClinica) {
+    public void setIdClinica(final Long idClinica) {
         this.idClinica = idClinica;
     }
 
@@ -131,7 +131,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return nomeClinica;
     }
 
-    public void setNomeClinica(String nomeClinica) {
+    public void setNomeClinica(final String nomeClinica) {
         this.nomeClinica = nomeClinica;
     }
 
@@ -139,7 +139,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return indirizzoClinica;
     }
 
-    public void setIndirizzoClinica(String indirizzoClinica) {
+    public void setIndirizzoClinica(final String indirizzoClinica) {
         this.indirizzoClinica = indirizzoClinica;
     }
 
@@ -147,7 +147,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return numeroTelefonoClinica;
     }
 
-    public void setNumeroTelefonoClinica(String numeroTelefonoClinica) {
+    public void setNumeroTelefonoClinica(final String numeroTelefonoClinica) {
         this.numeroTelefonoClinica = numeroTelefonoClinica;
     }
 
@@ -155,7 +155,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return latitudineClinica;
     }
 
-    public void setLatitudineClinica(Double latitudineClinica) {
+    public void setLatitudineClinica(final Double latitudineClinica) {
         this.latitudineClinica = latitudineClinica;
     }
 
@@ -163,7 +163,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return longitudineClinica;
     }
 
-    public void setLongitudineClinica(Double longitudineClinica) {
+    public void setLongitudineClinica(final Double longitudineClinica) {
         this.longitudineClinica = longitudineClinica;
     }
 
@@ -171,7 +171,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return orarioDiAperturaClinica;
     }
 
-    public void setOrarioDiAperturaClinica(List<OrariClinicaResponseDTO> orarioDiAperturaClinica) {
+    public void setOrarioDiAperturaClinica(final List<OrariClinicaResponseDTO> orarioDiAperturaClinica) {
         this.orarioDiAperturaClinica = orarioDiAperturaClinica;
     }
 
@@ -179,7 +179,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return listaRecensioniVeterinario;
     }
 
-    public void setListaRecensioniVeterinario(List<RecensioneResponseDTO> listaRecensioniVeterinario) {
+    public void setListaRecensioniVeterinario(final List<RecensioneResponseDTO> listaRecensioniVeterinario) {
         this.listaRecensioniVeterinario = listaRecensioniVeterinario;
     }
 
@@ -187,7 +187,7 @@ public class VisualizzaDettagliVeterinariResponseDTO {
         return mediaRecensione;
     }
 
-    public void setMediaRecensione(Double mediaRecensione) {
+    public void setMediaRecensione(final Double mediaRecensione) {
         this.mediaRecensione = mediaRecensione;
     }
 }

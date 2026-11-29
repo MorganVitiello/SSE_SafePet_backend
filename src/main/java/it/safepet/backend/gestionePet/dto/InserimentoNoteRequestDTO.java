@@ -21,7 +21,7 @@ public class InserimentoNoteRequestDTO {
         return titolo;
     }
 
-    public void setTitolo(String titolo) {
+    public void setTitolo(final String titolo) {
         this.titolo = titolo;
     }
 
@@ -29,7 +29,7 @@ public class InserimentoNoteRequestDTO {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -37,7 +37,7 @@ public class InserimentoNoteRequestDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 }

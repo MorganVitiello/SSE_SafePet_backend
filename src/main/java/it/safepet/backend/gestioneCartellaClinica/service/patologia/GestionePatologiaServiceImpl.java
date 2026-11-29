@@ -31,24 +31,24 @@ public class GestionePatologiaServiceImpl implements GestionePatologiaService {
 
     @Override
     @Transactional
-    public PatologiaResponseDTO creaPatologia(PatologiaRequestDTO richiesta) {
+    public PatologiaResponseDTO creaPatologia(final PatologiaRequestDTO richiesta) {
 
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null || !Role.VETERINARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
 
-        Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+        final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
-        Pet pet = petRepository.findById(richiesta.getPetId())
+        final Pet pet = petRepository.findById(richiesta.getPetId())
                 .orElseThrow(() -> new RuntimeException("Pet non trovato"));
 
         if (!petRepository.verificaAssociazionePetVeterinario(pet.getId(), veterinario.getId())) {
             throw new RuntimeException("Il pet non è un paziente del veterinario");
         }
 
-        Patologia patologia = new Patologia();
+        final Patologia patologia = new Patologia();
         patologia.setNome(richiesta.getNome());
         patologia.setDataDiDiagnosi(richiesta.getDataDiDiagnosi());
         patologia.setSintomiOsservati(richiesta.getSintomiOsservati());
@@ -57,7 +57,7 @@ public class GestionePatologiaServiceImpl implements GestionePatologiaService {
         patologia.setPet(pet);
         patologia.setVeterinario(veterinario);
 
-        Patologia nuovaPatologia = patologiaRepository.save(patologia);
+        final Patologia nuovaPatologia = patologiaRepository.save(patologia);
 
         return new PatologiaResponseDTO(
                 nuovaPatologia.getId(),

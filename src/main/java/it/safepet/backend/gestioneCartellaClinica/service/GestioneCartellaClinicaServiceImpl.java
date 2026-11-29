@@ -56,8 +56,8 @@ public class GestioneCartellaClinicaServiceImpl implements GestioneCartellaClini
     private VeterinarioRepository veterinarioRepository;
 
     @Transactional(readOnly = true)
-    public CartellaClinicaResponseDTO getCartellaClinica(Long petId) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public CartellaClinicaResponseDTO getCartellaClinica(final Long petId) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new RuntimeException("Accesso non autorizzato: utente non autenticato");
         }
@@ -70,7 +70,7 @@ public class GestioneCartellaClinicaServiceImpl implements GestioneCartellaClini
             throw new RuntimeException("Accesso negato: utente non autorizzato per questo pet");
         }
 
-        List<RecordMedico> records = recordMedicoRepository.findByPetId(petId);
+        final List<RecordMedico> records = recordMedicoRepository.findByPetId(petId);
         return buildCartellaClinicaDTO(records);
     }
 
@@ -78,7 +78,7 @@ public class GestioneCartellaClinicaServiceImpl implements GestioneCartellaClini
      * Verifica se l'utente autenticato è autorizzato ad accedere alla cartella clinica di un pet
      * tramite query mirate, senza caricare le entità Pet (e i relativi BLOB) in memoria.
      */
-    private boolean isAuthorized(AuthenticatedUser user, Long petId) {
+    private boolean isAuthorized(final AuthenticatedUser user, final Long petId) {
         return switch (user.getRole()) {
             case PROPRIETARIO -> petRepository.existsByIdAndProprietarioId(petId, user.getId());
             case VETERINARIO -> petRepository.verificaAssociazionePetVeterinario(petId, user.getId());
@@ -86,12 +86,12 @@ public class GestioneCartellaClinicaServiceImpl implements GestioneCartellaClini
         };
     }
 
-    private CartellaClinicaResponseDTO buildCartellaClinicaDTO(List<RecordMedico> records) {
-        CartellaClinicaResponseDTO dto = new CartellaClinicaResponseDTO(
+    private CartellaClinicaResponseDTO buildCartellaClinicaDTO(final List<RecordMedico> records) {
+        final CartellaClinicaResponseDTO dto = new CartellaClinicaResponseDTO(
                 new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>()
         );
 
-        for (RecordMedico record : records) {
+        for (final RecordMedico record : records) {
             if (record instanceof Vaccinazione) {
                 dto.getVaccinazioni().add(VaccinazioneResponseDTO.from((Vaccinazione) record));
             } else if (record instanceof VisitaMedica) {

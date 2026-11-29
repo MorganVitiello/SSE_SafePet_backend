@@ -41,8 +41,8 @@ public class TerapiaRequestDTO {
     public TerapiaRequestDTO() {
     }
 
-    public TerapiaRequestDTO(String nome, Long petId, String formaFarmaceutica, String dosaggio, String posologia,
-                             String viaDiSomministrazione, String durata, String frequenza, String motivo) {
+    public TerapiaRequestDTO(final String nome, final Long petId, final String formaFarmaceutica, final String dosaggio, final String posologia,
+                             final String viaDiSomministrazione, final String durata, final String frequenza, final String motivo) {
         this.nome = nome;
         this.petId = petId;
         this.formaFarmaceutica = formaFarmaceutica;
@@ -58,7 +58,7 @@ public class TerapiaRequestDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -66,7 +66,7 @@ public class TerapiaRequestDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 
@@ -74,7 +74,7 @@ public class TerapiaRequestDTO {
         return formaFarmaceutica;
     }
 
-    public void setFormaFarmaceutica(String formaFarmaceutica) {
+    public void setFormaFarmaceutica(final String formaFarmaceutica) {
         this.formaFarmaceutica = formaFarmaceutica;
     }
 
@@ -82,7 +82,7 @@ public class TerapiaRequestDTO {
         return dosaggio;
     }
 
-    public void setDosaggio(String dosaggio) {
+    public void setDosaggio(final String dosaggio) {
         this.dosaggio = dosaggio;
     }
 
@@ -90,7 +90,7 @@ public class TerapiaRequestDTO {
         return posologia;
     }
 
-    public void setPosologia(String posologia) {
+    public void setPosologia(final String posologia) {
         this.posologia = posologia;
     }
 
@@ -98,7 +98,7 @@ public class TerapiaRequestDTO {
         return viaDiSomministrazione;
     }
 
-    public void setViaDiSomministrazione(String viaDiSomministrazione) {
+    public void setViaDiSomministrazione(final String viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
@@ -106,7 +106,7 @@ public class TerapiaRequestDTO {
         return durata;
     }
 
-    public void setDurata(String durata) {
+    public void setDurata(final String durata) {
         this.durata = durata;
     }
 
@@ -114,7 +114,7 @@ public class TerapiaRequestDTO {
         return frequenza;
     }
 
-    public void setFrequenza(String frequenza) {
+    public void setFrequenza(final String frequenza) {
         this.frequenza = frequenza;
     }
 
@@ -122,7 +122,7 @@ public class TerapiaRequestDTO {
         return motivo;
     }
 
-    public void setMotivo(String motivo) {
+    public void setMotivo(final String motivo) {
         this.motivo = motivo;
     }
 }

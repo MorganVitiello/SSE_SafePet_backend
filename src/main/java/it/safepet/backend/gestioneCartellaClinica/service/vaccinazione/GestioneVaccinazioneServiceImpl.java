@@ -32,27 +32,27 @@ public class GestioneVaccinazioneServiceImpl implements GestioneVaccinazioneServ
 
     @Override
     @Transactional
-    public VaccinazioneResponseDTO aggiungiVaccinazione(Long petId, VaccinazioneRequestDTO dto) {
+    public VaccinazioneResponseDTO aggiungiVaccinazione(final Long petId, final VaccinazioneRequestDTO dto) {
 
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null || !Role.VETERINARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
 
-        Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+        final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
-        Pet pet = petRepository.findById(petId)
+        final Pet pet = petRepository.findById(petId)
                 .orElseThrow(() -> new RuntimeException("Pet non trovato"));
 
-        boolean associato = pet.getVeterinariAssociati().stream()
+        final boolean associato = pet.getVeterinariAssociati().stream()
                 .anyMatch(v -> v.getId().equals(veterinario.getId()));
 
         if (!associato) {
             throw new RuntimeException("Il pet non è un paziente del veterinario");
         }
 
-        Vaccinazione vaccinazione = new Vaccinazione();
+        final Vaccinazione vaccinazione = new Vaccinazione();
         vaccinazione.setVeterinario(veterinario);
         vaccinazione.setPet(pet);
 
@@ -68,7 +68,7 @@ public class GestioneVaccinazioneServiceImpl implements GestioneVaccinazioneServ
         vaccinazione.setEffettiCollaterali(dto.getEffettiCollaterali());
         vaccinazione.setRichiamoPrevisto(dto.getRichiamoPrevisto());
 
-        Vaccinazione saved = vaccinazioneRepository.save(vaccinazione);
+        final Vaccinazione saved = vaccinazioneRepository.save(vaccinazione);
 
         return new VaccinazioneResponseDTO(
                 saved.getId(),

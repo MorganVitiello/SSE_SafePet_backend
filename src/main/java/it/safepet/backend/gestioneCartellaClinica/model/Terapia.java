@@ -38,7 +38,7 @@ public class Terapia extends RecordMedico {
         return formaFarmaceutica;
     }
 
-    public void setFormaFarmaceutica(String formaFarmaceutica) {
+    public void setFormaFarmaceutica(final String formaFarmaceutica) {
         this.formaFarmaceutica = formaFarmaceutica;
     }
 
@@ -46,7 +46,7 @@ public class Terapia extends RecordMedico {
         return dosaggio;
     }
 
-    public void setDosaggio(String dosaggio) {
+    public void setDosaggio(final String dosaggio) {
         this.dosaggio = dosaggio;
     }
 
@@ -54,7 +54,7 @@ public class Terapia extends RecordMedico {
         return posologia;
     }
 
-    public void setPosologia(String posologia) {
+    public void setPosologia(final String posologia) {
         this.posologia = posologia;
     }
 
@@ -62,7 +62,7 @@ public class Terapia extends RecordMedico {
         return viaDiSomministrazione;
     }
 
-    public void setViaDiSomministrazione(String viaDiSomministrazione) {
+    public void setViaDiSomministrazione(final String viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
@@ -70,7 +70,7 @@ public class Terapia extends RecordMedico {
         return durata;
     }
 
-    public void setDurata(String durata) {
+    public void setDurata(final String durata) {
         this.durata = durata;
     }
 
@@ -78,7 +78,7 @@ public class Terapia extends RecordMedico {
         return frequenza;
     }
 
-    public void setFrequenza(String frequenza) {
+    public void setFrequenza(final String frequenza) {
         this.frequenza = frequenza;
     }
 
@@ -86,7 +86,7 @@ public class Terapia extends RecordMedico {
         return motivo;
     }
 
-    public void setMotivo(String motivo) {
+    public void setMotivo(final String motivo) {
         this.motivo = motivo;
     }
 }

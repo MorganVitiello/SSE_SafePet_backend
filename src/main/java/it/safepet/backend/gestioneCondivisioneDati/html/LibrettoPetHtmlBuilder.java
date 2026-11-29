@@ -27,7 +27,7 @@ public class LibrettoPetHtmlBuilder {
      */
     private static String loadLogoAsDataUrl() {
         try {
-            byte[] bytes;
+            final byte[] bytes;
             try (InputStream is = LibrettoPetHtmlBuilder.class.getResourceAsStream("/images/logo1.png")) {
                 if (is != null) {
                     bytes = is.readAllBytes();
@@ -35,16 +35,16 @@ public class LibrettoPetHtmlBuilder {
                     bytes = Files.readAllBytes(Paths.get("src/main/resources/images/logo1.png"));
                 }
             }
-            String base64 = Base64.getEncoder().encodeToString(bytes);
+            final String base64 = Base64.getEncoder().encodeToString(bytes);
             return "data:image/png;base64," + base64;
-        } catch (Exception e) {
+        } catch (final Exception e) {
             return ""; // niente logo se fallisce
         }
     }
 
-    private String buildVaccinazioniRows(List<VaccinazioneResponseDTO> list) {
-        StringBuilder sb = new StringBuilder(list.size() * 96);
-        for (VaccinazioneResponseDTO v : list) {
+    private String buildVaccinazioniRows(final List<VaccinazioneResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 96);
+        for (final VaccinazioneResponseDTO v : list) {
             sb.append("<tr><td>").append(v.getNomeVaccino())
                     .append("</td><td>").append(v.getDataDiSomministrazione())
                     .append("</td><td>").append(v.getRichiamoPrevisto())
@@ -54,9 +54,9 @@ public class LibrettoPetHtmlBuilder {
         return sb.toString();
     }
 
-    private String buildPatologieRows(List<PatologiaResponseDTO> list) {
-        StringBuilder sb = new StringBuilder(list.size() * 80);
-        for (PatologiaResponseDTO p : list) {
+    private String buildPatologieRows(final List<PatologiaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 80);
+        for (final PatologiaResponseDTO p : list) {
             sb.append("<tr><td>").append(p.getNome())
                     .append("</td><td>").append(p.getDataDiDiagnosi())
                     .append("</td><td>").append(p.getSintomiOsservati())
@@ -65,9 +65,9 @@ public class LibrettoPetHtmlBuilder {
         return sb.toString();
     }
 
-    private String buildTerapieRows(List<TerapiaResponseDTO> list) {
-        StringBuilder sb = new StringBuilder(list.size() * 110);
-        for (TerapiaResponseDTO t : list) {
+    private String buildTerapieRows(final List<TerapiaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 110);
+        for (final TerapiaResponseDTO t : list) {
             sb.append("<tr><td>").append(t.getNome())
                     .append("</td><td>").append(t.getDurata())
                     .append("</td><td>").append(t.getFormaFarmaceutica())
@@ -78,9 +78,9 @@ public class LibrettoPetHtmlBuilder {
         return sb.toString();
     }
 
-    private String buildVisiteRows(List<VisitaMedicaResponseDTO> list) {
-        StringBuilder sb = new StringBuilder(list.size() * 64);
-        for (VisitaMedicaResponseDTO v : list) {
+    private String buildVisiteRows(final List<VisitaMedicaResponseDTO> list) {
+        final StringBuilder sb = new StringBuilder(list.size() * 64);
+        for (final VisitaMedicaResponseDTO v : list) {
             sb.append("<tr><td>").append(v.getNome())
                     .append("</td><td>").append(v.getData())
                     .append("</td></tr>");
@@ -90,13 +90,13 @@ public class LibrettoPetHtmlBuilder {
 
     // Creazione documento HTML e CSS
     @SuppressWarnings("checkstyle:MethodLength")
-    public String buildHtmlCSS(CondivisioneDatiPetResponseDTO dto) {
-        CartellaClinicaResponseDTO cartella = dto.getCartellaClinica();
+    public String buildHtmlCSS(final CondivisioneDatiPetResponseDTO dto) {
+        final CartellaClinicaResponseDTO cartella = dto.getCartellaClinica();
 
-        String vaccinazioni = buildVaccinazioniRows(cartella.getVaccinazioni());
-        String patologie = buildPatologieRows(cartella.getPatologie());
-        String terapie = buildTerapieRows(cartella.getTerapie());
-        String visite = buildVisiteRows(cartella.getVisiteMediche());
+        final String vaccinazioni = buildVaccinazioniRows(cartella.getVaccinazioni());
+        final String patologie = buildPatologieRows(cartella.getPatologie());
+        final String terapie = buildTerapieRows(cartella.getTerapie());
+        final String visite = buildVisiteRows(cartella.getVisiteMediche());
 
         return """
         <html>

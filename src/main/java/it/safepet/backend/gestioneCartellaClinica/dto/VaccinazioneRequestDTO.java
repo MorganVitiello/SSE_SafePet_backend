@@ -48,13 +48,13 @@ public class VaccinazioneRequestDTO {
     }
 
     public VaccinazioneRequestDTO(
-            String nomeVaccino,
-            String tipologia,
-            LocalDate dataDiSomministrazione,
-            Float doseSomministrata,
-            String viaDiSomministrazione,
-            String effettiCollaterali,
-            LocalDate richiamoPrevisto) {
+            final String nomeVaccino,
+            final String tipologia,
+            final LocalDate dataDiSomministrazione,
+            final Float doseSomministrata,
+            final String viaDiSomministrazione,
+            final String effettiCollaterali,
+            final LocalDate richiamoPrevisto) {
 
         this.nomeVaccino = nomeVaccino;
         this.tipologia = tipologia;
@@ -108,24 +108,24 @@ public class VaccinazioneRequestDTO {
 
 
     public void setNomeVaccino(@NotBlank(message = "Il nome del vaccino è obbligatorio")
-                               @Size(min = 3, max = 20, message = "Il nome del vaccino deve contenere tra 3 e 20 caratteri")
+                               @Size(min = 3, max = 20, message = "Il nome del vaccino deve contenere tra 3 e 20 caratteri") final
                                String nomeVaccino) {
         this.nomeVaccino = nomeVaccino;
     }
 
     public void setTipologia(@NotBlank(message = "La tipologia è obbligatoria")
-                             @Size(min = 3, max = 20, message = "La tipologia deve contenere tra 3 e 20 caratteri")
+                             @Size(min = 3, max = 20, message = "La tipologia deve contenere tra 3 e 20 caratteri") final
                              String tipologia) {
         this.tipologia = tipologia;
     }
 
-    public void setDataDiSomministrazione(@NotNull(message = "La data di somministrazione è obbligatoria") LocalDate dataDiSomministrazione) {
+    public void setDataDiSomministrazione(@NotNull(message = "La data di somministrazione è obbligatoria") final LocalDate dataDiSomministrazione) {
         this.dataDiSomministrazione = dataDiSomministrazione;
     }
 
     public void setDoseSomministrata(@NotNull(message = "La dose somministrata è obbligatoria")
                                      @DecimalMin(value = "0.1", inclusive = true, message = "La dose minima è 0.1 ml")
-                                     @DecimalMax(value = "10.0", inclusive = true, message = "La dose massima è 10 ml")
+                                     @DecimalMax(value = "10.0", inclusive = true, message = "La dose massima è 10 ml") final
                                      Float doseSomministrata) {
         this.doseSomministrata = doseSomministrata;
     }
@@ -133,17 +133,17 @@ public class VaccinazioneRequestDTO {
     public void setViaDiSomministrazione(@NotBlank(message = "La via di somministrazione è obbligatoria") @Pattern(
             regexp = "SOTTOCUTANEA|INTRAMUSCOLARE|ORALE|INTRANASALE|TRANSDERMICA",
             message = "La via di somministrazione non è valida"
-    ) String viaDiSomministrazione) {
+    ) final String viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
     public void setEffettiCollaterali(
-            @Size(max = 200, message = "Gli effetti collaterali possono contenere massimo 200 caratteri")
+            @Size(max = 200, message = "Gli effetti collaterali possono contenere massimo 200 caratteri") final
             String effettiCollaterali) {
         this.effettiCollaterali = effettiCollaterali;
     }
 
-    public void setRichiamoPrevisto(@NotNull(message = "Il richiamo previsto è obbligatorio") LocalDate richiamoPrevisto) {
+    public void setRichiamoPrevisto(@NotNull(message = "Il richiamo previsto è obbligatorio") final LocalDate richiamoPrevisto) {
         this.richiamoPrevisto = richiamoPrevisto;
     }
 }

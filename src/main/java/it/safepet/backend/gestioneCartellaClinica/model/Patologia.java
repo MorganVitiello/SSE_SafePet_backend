@@ -29,7 +29,7 @@ public class Patologia extends RecordMedico {
         return dataDiDiagnosi;
     }
 
-    public void setDataDiDiagnosi(LocalDate dataDiDiagnosi) {
+    public void setDataDiDiagnosi(final LocalDate dataDiDiagnosi) {
         this.dataDiDiagnosi = dataDiDiagnosi;
     }
 
@@ -37,7 +37,7 @@ public class Patologia extends RecordMedico {
         return sintomiOsservati;
     }
 
-    public void setSintomiOsservati(String sintomiOsservati) {
+    public void setSintomiOsservati(final String sintomiOsservati) {
         this.sintomiOsservati = sintomiOsservati;
     }
 
@@ -45,7 +45,7 @@ public class Patologia extends RecordMedico {
         return diagnosi;
     }
 
-    public void setDiagnosi(String diagnosi) {
+    public void setDiagnosi(final String diagnosi) {
         this.diagnosi = diagnosi;
     }
 
@@ -53,7 +53,7 @@ public class Patologia extends RecordMedico {
         return trattamento;
     }
 
-    public void setTrattamento(String trattamento) {
+    public void setTrattamento(final String trattamento) {
         this.trattamento = trattamento;
     }
 }

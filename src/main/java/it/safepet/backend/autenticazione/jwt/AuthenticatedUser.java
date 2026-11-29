@@ -5,7 +5,7 @@ public class AuthenticatedUser {
     private final String email;
     private final Role role;
 
-    public AuthenticatedUser(Long id, String email, Role role) {
+    public AuthenticatedUser(final Long id, final String email, final Role role) {
         this.id = id;
         this.email = email;
         this.role = role;

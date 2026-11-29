@@ -52,8 +52,8 @@ public class NewPetDTO {
 
     private MultipartFile foto;
 
-    public NewPetDTO(String nome, String sesso, String specie, String razza, LocalDate dataNascita, Double peso,
-                     String coloreMantello, String microchip, Boolean isSterilizzato, MultipartFile foto) {
+    public NewPetDTO(final String nome, final String sesso, final String specie, final String razza, final LocalDate dataNascita, final Double peso,
+                     final String coloreMantello, final String microchip, final Boolean isSterilizzato, final MultipartFile foto) {
         this.nome = nome;
         this.sesso = sesso;
         this.specie = specie;
@@ -70,7 +70,7 @@ public class NewPetDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -78,7 +78,7 @@ public class NewPetDTO {
         return sesso;
     }
 
-    public void setSesso(String sesso) {
+    public void setSesso(final String sesso) {
         this.sesso = sesso;
     }
 
@@ -86,7 +86,7 @@ public class NewPetDTO {
         return specie;
     }
 
-    public void setSpecie(String specie) {
+    public void setSpecie(final String specie) {
         this.specie = specie;
     }
 
@@ -94,7 +94,7 @@ public class NewPetDTO {
         return razza;
     }
 
-    public void setRazza(String razza) {
+    public void setRazza(final String razza) {
         this.razza = razza;
     }
 
@@ -102,7 +102,7 @@ public class NewPetDTO {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -110,7 +110,7 @@ public class NewPetDTO {
         return peso;
     }
 
-    public void setPeso(Double peso) {
+    public void setPeso(final Double peso) {
         this.peso = peso;
     }
 
@@ -118,7 +118,7 @@ public class NewPetDTO {
         return coloreMantello;
     }
 
-    public void setColoreMantello(String coloreMantello) {
+    public void setColoreMantello(final String coloreMantello) {
         this.coloreMantello = coloreMantello;
     }
 
@@ -126,7 +126,7 @@ public class NewPetDTO {
         return microchip;
     }
 
-    public void setMicrochip(String microchip) {
+    public void setMicrochip(final String microchip) {
         this.microchip = microchip;
     }
 
@@ -134,7 +134,7 @@ public class NewPetDTO {
         return isSterilizzato;
     }
 
-    public void setSterilizzato(Boolean sterilizzato) {
+    public void setSterilizzato(final Boolean sterilizzato) {
         isSterilizzato = sterilizzato;
     }
 
@@ -142,7 +142,7 @@ public class NewPetDTO {
         return foto;
     }
 
-    public void setFoto(MultipartFile foto) {
+    public void setFoto(final MultipartFile foto) {
         this.foto = foto;
     }
 }

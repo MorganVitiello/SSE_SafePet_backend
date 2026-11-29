@@ -17,7 +17,7 @@ public class NewRecensioneDTO {
     @NotBlank(message = "La descrizione è obbligatoria")
     private String descrizione;
 
-    public NewRecensioneDTO(Integer punteggio, String descrizione) {
+    public NewRecensioneDTO(final Integer punteggio, final String descrizione) {
         this.punteggio = punteggio;
         this.descrizione = descrizione;
     }
@@ -26,7 +26,7 @@ public class NewRecensioneDTO {
         return punteggio;
     }
 
-    public void setPunteggio(Integer punteggio) {
+    public void setPunteggio(final Integer punteggio) {
         this.punteggio = punteggio;
     }
 
@@ -34,7 +34,7 @@ public class NewRecensioneDTO {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 }

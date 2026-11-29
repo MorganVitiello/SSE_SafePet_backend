@@ -36,9 +36,9 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
 
     private record ReviewStats(int count, double avg) { }
 
-    public ReportClinicheServiceImpl(VeterinarioRepository vetRepo,
-                                     ClinicaRepository clinRepo,
-                                     RecensioneRepository recRepo) {
+    public ReportClinicheServiceImpl(final VeterinarioRepository vetRepo,
+                                     final ClinicaRepository clinRepo,
+                                     final RecensioneRepository recRepo) {
         this.veterinarioRepository = vetRepo;
         this.clinicaRepository = clinRepo;
         this.recensioneRepository = recRepo;
@@ -49,8 +49,8 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
     @Transactional(readOnly = true)
     @Override
     public List<ElencoResponseDTO> visualizzaElencoVeterinari() {
-        List<ElencoResponseDTO> elenco = veterinarioRepository.findElencoVeterinariConMedia();
-        for (ElencoResponseDTO dto : elenco) {
+        final List<ElencoResponseDTO> elenco = veterinarioRepository.findElencoVeterinariConMedia();
+        for (final ElencoResponseDTO dto : elenco) {
             if (dto.getMediaRecensioni() == null) {
                 dto.setMediaRecensioni(0.0);
             }
@@ -60,7 +60,7 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
 
     @Transactional(readOnly = true)
     @Override
-    public List<InfoClinicheDTO> prelevaDatiMappa(Double lat, Double lon) {
+    public List<InfoClinicheDTO> prelevaDatiMappa(final Double lat, final Double lon) {
         if (lat < -90.f || lat > 90.f) {
             throw new IllegalArgumentException("La latitudine ricevuta non è compresa tra -90 e 90 gradi.");
         }
@@ -69,12 +69,12 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
             throw new IllegalArgumentException("La longitudine ricevuta non è compresa tra -180 e 180 gradi.");
         }
 
-        ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
-        OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
-        LocalTime now = nowZdt.toLocalTime();
+        final ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
+        final OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
+        final LocalTime now = nowZdt.toLocalTime();
 
-        List<Clinica> cliniche = clinicaRepository.findAll();
-        List<Clinica> top5 = cliniche.stream()
+        final List<Clinica> cliniche = clinicaRepository.findAll();
+        final List<Clinica> top5 = cliniche.stream()
                 .filter(c -> isClinicaAperta(c, today, now))
                 .map(c -> new AbstractMap.SimpleEntry<>(
                         c, haversineKm(lat, lon, c.getLatitudine(), c.getLongitudine())
@@ -88,15 +88,16 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
             return List.of();
         }
 
-        List<Long> vetIds = top5.stream()
+        final List<Long> vetIds = top5.stream()
                 .map(c -> c.getVeterinario().getId())
                 .toList();
 
-        Map<Long, ReviewStats> statsByVetId = new HashMap<>(vetIds.size());
-        for (Object[] row : recensioneRepository.findReviewStatsByVeterinarioIds(vetIds)) {
-            Long vetId = ((Number) row[0]).longValue();
-            int count = ((Number) row[1]).intValue();
-            double avg = ((Number) row[2]).doubleValue();
+        final List<Object[]> reviewStatsRows = recensioneRepository.findReviewStatsByVeterinarioIds(vetIds);
+        final Map<Long, ReviewStats> statsByVetId = new HashMap<>(vetIds.size());
+        for (final Object[] row : reviewStatsRows) {
+            final Long vetId = ((Number) row[0]).longValue();
+            final int count = ((Number) row[1]).intValue();
+            final double avg = ((Number) row[2]).doubleValue();
             statsByVetId.put(vetId, new ReviewStats(count, avg));
         }
 
@@ -105,7 +106,7 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
                 .toList();
     }
 
-    private InfoClinicheDTO toInfoClinicheDTO(Clinica c, ReviewStats stats) {
+    private InfoClinicheDTO toInfoClinicheDTO(final Clinica c, final ReviewStats stats) {
         return new InfoClinicheDTO(
                 c.getId(),
                 c.getNome(),
@@ -132,14 +133,14 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
     /**
      * Calcola la distanza in km tra due punti (lat, lon) usando la formula di Haversine.
      */
-    public double haversineKm(double lat1, double lon1, double lat2, double lon2) {
+    public double haversineKm(final double lat1, final double lon1, final double lat2, final double lon2) {
         final double R = 6371.0; // raggio medio Terra in km
-        double dLat = Math.toRadians(lat2 - lat1);
-        double dLon = Math.toRadians(lon2 - lon1);
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+        final double dLat = Math.toRadians(lat2 - lat1);
+        final double dLon = Math.toRadians(lon2 - lon1);
+        final double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
                 + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
                 * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        final double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         return R * c;
     }
 
@@ -149,20 +150,20 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
      * @param c La clinica oggetto della verifica
      */
     @Transactional(readOnly = true)
-    protected boolean isClinicaAperta(Clinica c) {
-        ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
-        OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
-        LocalTime now = nowZdt.toLocalTime();
+    protected boolean isClinicaAperta(final Clinica c) {
+        final ZonedDateTime nowZdt = ZonedDateTime.now(clock).withZoneSameInstant(zoneId);
+        final OrarioDiApertura.Giorno today = mapDayOfWeek(nowZdt.getDayOfWeek());
+        final LocalTime now = nowZdt.toLocalTime();
         return isClinicaAperta(c, today, now);
     }
 
-    private boolean isClinicaAperta(Clinica c, OrarioDiApertura.Giorno today, LocalTime now) {
-        List<OrarioDiApertura> orari = c.getOrariApertura();
+    private boolean isClinicaAperta(final Clinica c, final OrarioDiApertura.Giorno today, final LocalTime now) {
+        final List<OrarioDiApertura> orari = c.getOrariApertura();
         if (orari == null || orari.isEmpty()) {
             return false;
         }
 
-        for (OrarioDiApertura o : orari) {
+        for (final OrarioDiApertura o : orari) {
             if (o.getGiorno() != today) {
                 continue;
             }
@@ -171,8 +172,8 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
                 return true;
             }
 
-            LocalTime apertura = o.getOrarioApertura();
-            LocalTime chiusura = o.getOrarioChiusura();
+            final LocalTime apertura = o.getOrarioApertura();
+            final LocalTime chiusura = o.getOrarioChiusura();
 
             if (chiusura.isAfter(apertura)) {
                 if (!now.isBefore(apertura) && now.isBefore(chiusura)) {
@@ -187,7 +188,7 @@ public class ReportClinicheServiceImpl implements ReportClinicheService {
         return false;
     }
 
-    private OrarioDiApertura.Giorno mapDayOfWeek(DayOfWeek dow) {
+    private OrarioDiApertura.Giorno mapDayOfWeek(final DayOfWeek dow) {
         return switch (dow) {
             case MONDAY -> OrarioDiApertura.Giorno.LUNEDI;
             case TUESDAY -> OrarioDiApertura.Giorno.MARTEDI;

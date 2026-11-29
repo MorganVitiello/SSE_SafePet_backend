@@ -26,9 +26,9 @@ public class VisitaMedicaRequestDTO {
     public VisitaMedicaRequestDTO() {
     }
 
-    public VisitaMedicaRequestDTO(String nome, Long petId, String descrizione,
-                                  @NotNull(message = "La data della visita è obbligatoria") LocalDate data,
-                                  MultipartFile referto) {
+    public VisitaMedicaRequestDTO(final String nome, final Long petId, final String descrizione,
+                                  @NotNull(message = "La data della visita è obbligatoria") final LocalDate data,
+                                  final MultipartFile referto) {
         this.nome = nome;
         this.petId = petId;
         this.descrizione = descrizione;
@@ -40,7 +40,7 @@ public class VisitaMedicaRequestDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -48,7 +48,7 @@ public class VisitaMedicaRequestDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 
@@ -56,7 +56,7 @@ public class VisitaMedicaRequestDTO {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -64,7 +64,7 @@ public class VisitaMedicaRequestDTO {
         return data;
     }
 
-    public void setData(@NotNull(message = "La data della visita è obbligatoria") LocalDate data) {
+    public void setData(@NotNull(message = "La data della visita è obbligatoria") final LocalDate data) {
         this.data = data;
     }
 
@@ -72,7 +72,7 @@ public class VisitaMedicaRequestDTO {
         return referto;
     }
 
-    public void setReferto(MultipartFile referto) {
+    public void setReferto(final MultipartFile referto) {
         this.referto = referto;
     }
 }

@@ -42,7 +42,7 @@ public class Recensione {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -50,7 +50,7 @@ public class Recensione {
         return punteggio;
     }
 
-    public void setPunteggio(Integer punteggio) {
+    public void setPunteggio(final Integer punteggio) {
         this.punteggio = punteggio;
     }
 
@@ -58,7 +58,7 @@ public class Recensione {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -66,7 +66,7 @@ public class Recensione {
         return veterinario;
     }
 
-    public void setVeterinario(Veterinario veterinario) {
+    public void setVeterinario(final Veterinario veterinario) {
         this.veterinario = veterinario;
     }
 
@@ -74,7 +74,7 @@ public class Recensione {
         return proprietario;
     }
 
-    public void setProprietario(Proprietario proprietario) {
+    public void setProprietario(final Proprietario proprietario) {
         this.proprietario = proprietario;
     }
 }

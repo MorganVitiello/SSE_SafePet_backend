@@ -11,8 +11,8 @@ public class DettagliPetResponseDTO {
     public DettagliPetResponseDTO() {
     }
 
-    public DettagliPetResponseDTO(PetResponseDTO anagraficaDTO, CartellaClinicaResponseDTO cartellaClinicaDTO,
-                                  List<InserimentoNoteResponseDTO> noteProprietarioDTO) {
+    public DettagliPetResponseDTO(final PetResponseDTO anagraficaDTO, final CartellaClinicaResponseDTO cartellaClinicaDTO,
+                                  final List<InserimentoNoteResponseDTO> noteProprietarioDTO) {
         this.anagraficaDTO = anagraficaDTO;
         this.cartellaClinicaDTO = cartellaClinicaDTO;
         this.noteProprietarioDTO = noteProprietarioDTO;
@@ -22,7 +22,7 @@ public class DettagliPetResponseDTO {
         return anagraficaDTO;
     }
 
-    public void setAnagraficaDTO(PetResponseDTO anagraficaDTO) {
+    public void setAnagraficaDTO(final PetResponseDTO anagraficaDTO) {
         this.anagraficaDTO = anagraficaDTO;
     }
 
@@ -30,7 +30,7 @@ public class DettagliPetResponseDTO {
         return cartellaClinicaDTO;
     }
 
-    public void setCartellaClinicaDTO(CartellaClinicaResponseDTO cartellaClinicaDTO) {
+    public void setCartellaClinicaDTO(final CartellaClinicaResponseDTO cartellaClinicaDTO) {
         this.cartellaClinicaDTO = cartellaClinicaDTO;
     }
 
@@ -38,7 +38,7 @@ public class DettagliPetResponseDTO {
         return noteProprietarioDTO;
     }
 
-    public void setNoteProprietarioDTO(List<InserimentoNoteResponseDTO> noteProprietarioDTO) {
+    public void setNoteProprietarioDTO(final List<InserimentoNoteResponseDTO> noteProprietarioDTO) {
         this.noteProprietarioDTO = noteProprietarioDTO;
     }
 }

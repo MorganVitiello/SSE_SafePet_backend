@@ -49,8 +49,8 @@ public class AutenticazioneController {
      * @see AuthResponseDTO
      */
     @PostMapping("/login")
-    public ResponseEntity<AuthResponseDTO> login(@RequestBody LoginRequestDTO loginRequestDTO) {
-        AuthResponseDTO responseDTO = autenticazioneService.login(loginRequestDTO);
+    public ResponseEntity<AuthResponseDTO> login(@RequestBody final LoginRequestDTO loginRequestDTO) {
+        final AuthResponseDTO responseDTO = autenticazioneService.login(loginRequestDTO);
         return ResponseEntity.ok(responseDTO);
     }
 
@@ -60,7 +60,7 @@ public class AutenticazioneController {
      * @return ResponseEntity contenente il messaggio di errore e lo stato 401
      */
     @ExceptionHandler({UnauthorizedException.class, EntityNotFoundException.class})
-    public ResponseEntity<String> handleAuthenticationFailure(Exception ex) {
+    public ResponseEntity<String> handleAuthenticationFailure(final Exception ex) {
         // Messaggio generico per prevenire l'enumerazione degli utenti.
         final String GENERIC_MESSAGE = "Credenziali non valide. Riprova.";
 

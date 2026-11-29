@@ -71,8 +71,8 @@ public class Veterinario {
 
     }
 
-    public Veterinario(String nome, String cognome, LocalDate dataNascita, String genere, String email, String password,
-                       String numeroTelefono, String specializzazioniAnimali) {
+    public Veterinario(final String nome, final String cognome, final LocalDate dataNascita, final String genere, final String email, final String password,
+                       final String numeroTelefono, final String specializzazioniAnimali) {
         this.nome = nome;
         this.cognome = cognome;
         this.dataNascita = dataNascita;
@@ -87,7 +87,7 @@ public class Veterinario {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -95,7 +95,7 @@ public class Veterinario {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -103,7 +103,7 @@ public class Veterinario {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -111,7 +111,7 @@ public class Veterinario {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -119,7 +119,7 @@ public class Veterinario {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -127,7 +127,7 @@ public class Veterinario {
         return genere;
     }
 
-    public void setGenere(String genere) {
+    public void setGenere(final String genere) {
         this.genere = genere;
     }
 
@@ -135,7 +135,7 @@ public class Veterinario {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 
@@ -143,7 +143,7 @@ public class Veterinario {
         return numeroTelefono;
     }
 
-    public void setNumeroTelefono(String numeroTelefono) {
+    public void setNumeroTelefono(final String numeroTelefono) {
         this.numeroTelefono = numeroTelefono;
     }
 
@@ -151,7 +151,7 @@ public class Veterinario {
         return specializzazioniAnimali;
     }
 
-    public void setSpecializzazioniAnimali(String specializzazioniAnimali) {
+    public void setSpecializzazioniAnimali(final String specializzazioniAnimali) {
         this.specializzazioniAnimali = specializzazioniAnimali;
     }
 
@@ -159,7 +159,7 @@ public class Veterinario {
         return clinica;
     }
 
-    public void setClinica(Clinica clinica) {
+    public void setClinica(final Clinica clinica) {
         this.clinica = clinica;
     }
 
@@ -167,7 +167,7 @@ public class Veterinario {
         return recensioni;
     }
 
-    public void setRecensioni(List<Recensione> recensioni) {
+    public void setRecensioni(final List<Recensione> recensioni) {
         this.recensioni = recensioni;
     }
 
@@ -175,7 +175,7 @@ public class Veterinario {
         return petsAssociati;
     }
 
-    public void setPetsAssociati(List<Pet> petsAssociati) {
+    public void setPetsAssociati(final List<Pet> petsAssociati) {
         this.petsAssociati = petsAssociati;
     }
 }
