@@ -4,15 +4,18 @@
 # POSIZIONE: energibridge/measure_energy.sh
 # SCOPO:  Orchestra l'acquisizione energetica con EnergiBridge incapsulando
 #         direttamente il comando target (sleep 120 o run_jmeter.sh).
+# USO:    sudo ./energibridge/measure_energy.sh [idle_os | idle_app | load] <target_dir>
+# ESEMPIO: sudo ./energibridge/measure_energy.sh load sse-improvements
 # ==============================================================================
 
-if [ -z "$1" ]; then
-    echo "Errore: Specifica la modalità di test (idle_os, idle_app, load)"
-    echo "Uso: sudo ./measure_energy.sh [idle_os | idle_app | load]"
+if [ -z "$1" ] || [ -z "$2" ]; then
+    echo "Errore: Specifica modalità di test e cartella di destinazione."
+    echo "Uso: sudo ./energibridge/measure_energy.sh [idle_os | idle_app | load] <baseline | sse-improvements>"
     exit 1
 fi
 
 MODE="$1"
+TARGET_DIR="$2"
 
 # 1. Ricava l'utente reale (morgan) e la sua vera HOME (/home/morgan) anche sotto sudo
 REAL_USER="${SUDO_USER:-$USER}"
@@ -31,8 +34,8 @@ else
     ENERGIBRIDGE_BIN="$REAL_HOME/EnergiBridge"
 fi
 
-# Cartella di output energetico richiesta
-ENERGY_OUT="$PROJECT_ROOT/sse-reports/baseline/energibridge"
+# Cartella di output
+ENERGY_OUT="$PROJECT_ROOT/sse-reports/$TARGET_DIR/energibridge"
 sudo -u "$REAL_USER" mkdir -p "$ENERGY_OUT"
 
 # Controllo preliminare di EnergiBridge
@@ -45,7 +48,7 @@ case "$MODE" in
     idle_os)
         CSV_FILE="$ENERGY_OUT/idle_os_energy.csv"
         echo "====================================================="
-        echo " MISURAZIONE ENERGY: IDLE OS (Senza app avviate)"
+        echo " MISURAZIONE ENERGY: IDLE OS ($TARGET_DIR)"
         echo "====================================================="
         echo " Assicurati di essere in Modalità Aereo e non toccare il PC."
         echo " Il test durerà 120 secondi (2 minuti), poi si fermerà da solo."
@@ -61,7 +64,7 @@ case "$MODE" in
     idle_app)
         CSV_FILE="$ENERGY_OUT/idle_app_energy.csv"
         echo "====================================================="
-        echo " MISURAZIONE ENERGY: IDLE APP (Spring Boot acceso, 0 richieste)"
+        echo " MISURAZIONE ENERGY: IDLE APP ($TARGET_DIR)"
         echo "====================================================="
         echo " Assicurati che il backend sia avviato e in ascolto su porta 8080."
         echo " Il test durerà 120 secondi (2 minuti)."
@@ -76,11 +79,11 @@ case "$MODE" in
 
     load)
         CSV_FILE="$ENERGY_OUT/load_energy.csv"
-        JMETER_OUT="sse-reports/baseline/jmeter/load_energy_run"
+        JMETER_OUT="sse-reports/$TARGET_DIR/jmeter/load_energy_run"
         JMX_FILE="$PROJECT_ROOT/jmeter/load_test.jmx"
 
         echo "====================================================="
-        echo " MISURAZIONE ENERGY + LOAD TEST UFFICIALE"
+        echo " MISURAZIONE ENERGY + LOAD TEST UFFICIALE ($TARGET_DIR)"
         echo "====================================================="
 
         cd "$PROJECT_ROOT"
@@ -99,7 +102,7 @@ case "$MODE" in
         ;;
     *)
         echo "Modalità sconosciuta: $MODE"
-        echo "Usa: sudo ./measure_energy.sh [idle_os | idle_app | load]"
+        echo "Usa: sudo ./energibridge/measure_energy.sh [idle_os | idle_app | load] <baseline | sse-improvements>"
         exit 1
         ;;
 esac
