@@ -121,8 +121,6 @@ Per eseguire il backend è necessario seguire i seguenti passaggi:
 4.  Eseguire `clean` e `install` di Maven.
 5.  Runnare `BackendApplication.java`.
 
----
-
 ## Crediti
 Autori Originali del Backend: https://github.com/Progetto-SafePet/SafePet_backend
 
