@@ -1,6 +1,6 @@
 # 🐾 SafePet_backend - Versione SSE
 
-## 📚 Indice
+## Indice
 - [Panoramica](#panoramica)
 - [Tools di Sostenibilità](#tools-di-sostenibilità)
   - [Creedengo (plugin SonarQube)](#creedengo-plugin-sonarqube)
