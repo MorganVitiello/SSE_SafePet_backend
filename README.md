@@ -91,7 +91,7 @@ Esso è stato configurato in un profilo Maven dedicato (jmh) per non appesantire
   
 ---
 
-## 🔐 **FOSSA (License Compliance & Open-Source Governance)**
+## **FOSSA (License Compliance & Open-Source Governance)**
 FOSSA è uno strumento automatizzato di governance eseguito tramite **fossa-cli** per garantire la conformità delle licenze, ricostruire il Software Bill of Materials (SBOM) del progetto e verificare la compatibilità con la licenza MIT.
 Analizza in maniera statica sia le dipendenze Maven dirette, sia quelle transitive, presenti nel pom.xml, e supporta:
 * La generazione di un inventario completo delle dipendenze e delle licenze (THIRD_PARTY.md)
