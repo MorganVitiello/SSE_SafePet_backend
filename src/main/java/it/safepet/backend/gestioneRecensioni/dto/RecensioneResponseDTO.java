@@ -9,8 +9,8 @@ public class RecensioneResponseDTO {
     private String nomeProprietario;
     private String cognomeProprietario;
 
-    public RecensioneResponseDTO(Long idRecensione, int punteggio, String descrizione, Long idVeterinario,
-                                 Long idProprietario, String nomeProprietario, String cognomeProprietario) {
+    public RecensioneResponseDTO(final Long idRecensione, final int punteggio, final String descrizione, final Long idVeterinario,
+                                 final Long idProprietario, final String nomeProprietario, final String cognomeProprietario) {
         this.idRecensione = idRecensione;
         this.punteggio = punteggio;
         this.descrizione = descrizione;
@@ -24,7 +24,7 @@ public class RecensioneResponseDTO {
         return idRecensione;
     }
 
-    public void setIdRecensione(Long idRecensione) {
+    public void setIdRecensione(final Long idRecensione) {
         this.idRecensione = idRecensione;
     }
 
@@ -32,7 +32,7 @@ public class RecensioneResponseDTO {
         return punteggio;
     }
 
-    public void setPunteggio(int punteggio) {
+    public void setPunteggio(final int punteggio) {
         this.punteggio = punteggio;
     }
 
@@ -40,7 +40,7 @@ public class RecensioneResponseDTO {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -48,7 +48,7 @@ public class RecensioneResponseDTO {
         return idVeterinario;
     }
 
-    public void setIdVeterinario(Long idVeterinario) {
+    public void setIdVeterinario(final Long idVeterinario) {
         this.idVeterinario = idVeterinario;
     }
 
@@ -56,7 +56,7 @@ public class RecensioneResponseDTO {
         return idProprietario;
     }
 
-    public void setIdProprietario(Long idProprietario) {
+    public void setIdProprietario(final Long idProprietario) {
         this.idProprietario = idProprietario;
     }
 
@@ -64,7 +64,7 @@ public class RecensioneResponseDTO {
         return nomeProprietario;
     }
 
-    public void setNomeProprietario(String nomeProprietario) {
+    public void setNomeProprietario(final String nomeProprietario) {
         this.nomeProprietario = nomeProprietario;
     }
 
@@ -72,7 +72,7 @@ public class RecensioneResponseDTO {
         return cognomeProprietario;
     }
 
-    public void setCognomeProprietario(String cognomeProprietario) {
+    public void setCognomeProprietario(final String cognomeProprietario) {
         this.cognomeProprietario = cognomeProprietario;
     }
 }

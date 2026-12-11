@@ -12,7 +12,7 @@ public class CondivisioneDatiPetResponseDTO {
     public CondivisioneDatiPetResponseDTO() {
     }
 
-    public CondivisioneDatiPetResponseDTO(ProprietarioResponseDTO proprietario, PetResponseDTO pet, CartellaClinicaResponseDTO cartellaClinica) {
+    public CondivisioneDatiPetResponseDTO(final ProprietarioResponseDTO proprietario, final PetResponseDTO pet, final CartellaClinicaResponseDTO cartellaClinica) {
         this.proprietario = proprietario;
         this.pet = pet;
         this.cartellaClinica = cartellaClinica;
@@ -22,7 +22,7 @@ public class CondivisioneDatiPetResponseDTO {
         return proprietario;
     }
 
-    public void setProprietario(ProprietarioResponseDTO proprietario) {
+    public void setProprietario(final ProprietarioResponseDTO proprietario) {
         this.proprietario = proprietario;
     }
 
@@ -30,7 +30,7 @@ public class CondivisioneDatiPetResponseDTO {
         return pet;
     }
 
-    public void setPet(PetResponseDTO pet) {
+    public void setPet(final PetResponseDTO pet) {
         this.pet = pet;
     }
 
@@ -38,7 +38,7 @@ public class CondivisioneDatiPetResponseDTO {
         return cartellaClinica;
     }
 
-    public void setCartellaClinica(CartellaClinicaResponseDTO cartellaClinica) {
+    public void setCartellaClinica(final CartellaClinicaResponseDTO cartellaClinica) {
         this.cartellaClinica = cartellaClinica;
     }
 }

@@ -16,8 +16,8 @@ public class PetResponseDTO {
     private String sesso;
     private String fotoBase64;
 
-    public PetResponseDTO(Long id, String nome, String specie, LocalDate dataNascita, Double peso,
-                          String coloreMantello, Boolean isSterilizzato, String razza, String microchip, String sesso, byte[] foto) {
+    public PetResponseDTO(final Long id, final String nome, final String specie, final LocalDate dataNascita, final Double peso,
+                          final String coloreMantello, final Boolean isSterilizzato, final String razza, final String microchip, final String sesso, final byte[] foto) {
         this.id = id;
         this.nome = nome;
         this.specie = specie;
@@ -35,40 +35,40 @@ public class PetResponseDTO {
 
     // Getters e Setters
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public void setId(final Long id) { this.id = id; }
 
     public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public void setNome(final String nome) { this.nome = nome; }
 
     public String getRazza() { return razza; }
-    public void setRazza(String razza) { this.razza = razza; }
+    public void setRazza(final String razza) { this.razza = razza; }
 
     public String getMicrochip() { return microchip; }
-    public void setMicrochip(String microchip) { this.microchip = microchip; }
+    public void setMicrochip(final String microchip) { this.microchip = microchip; }
 
     public String getSesso() { return sesso; }
-    public void setSesso(String sesso) { this.sesso = sesso; }
+    public void setSesso(final String sesso) { this.sesso = sesso; }
 
     public String getFotoBase64() { return fotoBase64; }
-    public void setFotoBase64(String fotoBase64) { this.fotoBase64 = fotoBase64; }
+    public void setFotoBase64(final String fotoBase64) { this.fotoBase64 = fotoBase64; }
 
     public String getSpecie() { return specie; }
 
-    public void setSpecie(String specie) { this.specie = specie; }
+    public void setSpecie(final String specie) { this.specie = specie; }
 
     public LocalDate getDataNascita() { return dataNascita; }
 
-    public void setDataNascita(LocalDate dataNascita) { this.dataNascita = dataNascita; }
+    public void setDataNascita(final LocalDate dataNascita) { this.dataNascita = dataNascita; }
 
     public Double getPeso() { return peso; }
 
-    public void setPeso(Double peso) { this.peso = peso; }
+    public void setPeso(final Double peso) { this.peso = peso; }
 
     public String getColoreMantello() { return coloreMantello; }
 
-    public void setColoreMantello(String coloreMantello) { this.coloreMantello = coloreMantello; }
+    public void setColoreMantello(final String coloreMantello) { this.coloreMantello = coloreMantello; }
 
     public Boolean getSterilizzato() { return isSterilizzato; }
 
-    public void setSterilizzato(Boolean sterilizzato) { isSterilizzato = sterilizzato; }
+    public void setSterilizzato(final Boolean sterilizzato) { isSterilizzato = sterilizzato; }
 }

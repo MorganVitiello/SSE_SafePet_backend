@@ -30,7 +30,7 @@ public class VisitaMedica extends RecordMedico {
         return descrizione;
     }
 
-    public void setDescrizione(String descrizione) {
+    public void setDescrizione(final String descrizione) {
         this.descrizione = descrizione;
     }
 
@@ -38,7 +38,7 @@ public class VisitaMedica extends RecordMedico {
         return data;
     }
 
-    public void setData(LocalDate data) {
+    public void setData(final LocalDate data) {
         this.data = data;
     }
 
@@ -46,7 +46,7 @@ public class VisitaMedica extends RecordMedico {
         return referto;
     }
 
-    public void setReferto(byte[] referto) {
+    public void setReferto(final byte[] referto) {
         this.referto = referto;
     }
 }

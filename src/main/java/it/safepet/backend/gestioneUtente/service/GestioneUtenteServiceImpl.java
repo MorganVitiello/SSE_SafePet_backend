@@ -43,7 +43,7 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
     private PasswordEncoder passwordEncoder;
 
     @Override
-    public void registraProprietario(@Valid RegistrazioneProprietarioRequestDTO registrazioneDTO) {
+    public void registraProprietario(@Valid final RegistrazioneProprietarioRequestDTO registrazioneDTO) {
         // Verifica che la password e confermaPassword coincidano
         if (!registrazioneDTO.getPassword().equals(registrazioneDTO.getConfermaPassword())) {
             throw new IllegalArgumentException("La password e la conferma password non coincidono");
@@ -55,7 +55,7 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
         }
 
         // Creazione proprietario
-        Proprietario proprietario = new Proprietario();
+        final Proprietario proprietario = new Proprietario();
         proprietario.setNome(registrazioneDTO.getNome().trim());
         proprietario.setCognome(registrazioneDTO.getCognome().trim());
         proprietario.setEmail(registrazioneDTO.getEmail().trim());
@@ -71,15 +71,15 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
 
     @Override
     @Transactional(readOnly = true)
-    public VisualizzaDettagliVeterinariResponseDTO visualizzaDettagliVeterinari(Long idVet) {
-       Veterinario veterinario = veterinarioRepository.findById(idVet)
+    public VisualizzaDettagliVeterinariResponseDTO visualizzaDettagliVeterinari(final Long idVet) {
+       final Veterinario veterinario = veterinarioRepository.findById(idVet)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Veterinario non trovato"));
 
-        Double mediaRecensioni = veterinarioRepository.calcolaMediaRecensioniVeterinario(idVet);
+        final Double mediaRecensioni = veterinarioRepository.calcolaMediaRecensioniVeterinario(idVet);
 
-        Clinica clinica = veterinario.getClinica();
+        final Clinica clinica = veterinario.getClinica();
 
-        List<OrariClinicaResponseDTO> orariDTO = clinica.getOrariApertura().stream()
+        final List<OrariClinicaResponseDTO> orariDTO = clinica.getOrariApertura().stream()
                 .map(o -> new OrariClinicaResponseDTO(
                         o.getGiorno(), //creato un dto per avere solo queste informazioni specifiche
                         o.getOrarioApertura(),
@@ -88,7 +88,7 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
                 ))
                 .toList();
 
-        List<RecensioneResponseDTO> recensioniDTO = veterinario.getRecensioni()
+        final List<RecensioneResponseDTO> recensioniDTO = veterinario.getRecensioni()
                 .stream()
                 .map(r -> new RecensioneResponseDTO(
                         r.getId(),  //creato un dto per avere solo queste informazioni specifiche
@@ -125,7 +125,7 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
     @Transactional(readOnly = true)
     public ProfiloProprietarioResponseDTO visualizzaProfiloProprietario() {
         // Recupera l'utente autenticato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         
         if (currentUser == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utente non autenticato");
@@ -137,11 +137,11 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
         }
 
         // Recupera il proprietario dal database
-        Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
+        final Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Proprietario non trovato"));
 
         // Mappa i dati dei pet usando PetResponseDTO
-        List<PetResponseDTO> petsInfo = proprietario.getPets().stream()
+        final List<PetResponseDTO> petsInfo = proprietario.getPets().stream()
                 .map(pet -> new PetResponseDTO(
                         pet.getId(),
                         pet.getNome(),
@@ -171,8 +171,10 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
         );
     }
 
-    public ProprietarioResponseDTO getProprietario(Long propId) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    @Override
+    @Transactional(readOnly = true)
+    public ProprietarioResponseDTO getProprietario(final Long propId) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null) {
             throw new UnauthorizedException("Utente non autenticato");
@@ -183,7 +185,7 @@ public class GestioneUtenteServiceImpl implements GestioneUtenteService {
             throw new NotFoundException( "Accesso negato: solo i proprietari possono visualizzare il proprio profilo");
         }
 
-        Proprietario p = proprietarioRepository.findById(propId)
+        final Proprietario p = proprietarioRepository.findById(propId)
                 .orElseThrow(() -> new NotFoundException( "Proprietario non trovato"));
 
         return new ProprietarioResponseDTO(

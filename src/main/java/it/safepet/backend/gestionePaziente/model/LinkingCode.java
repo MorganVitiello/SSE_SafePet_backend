@@ -35,7 +35,7 @@ public class LinkingCode {
     public LinkingCode() {
     }
 
-    public LinkingCode(String codice, LocalDate dataScadenza, Pet pet) {
+    public LinkingCode(final String codice, final LocalDate dataScadenza, final Pet pet) {
         this.codice = codice;
         this.dataScadenza = dataScadenza;
         this.pet = pet;
@@ -46,7 +46,7 @@ public class LinkingCode {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -54,7 +54,7 @@ public class LinkingCode {
         return codice;
     }
 
-    public void setCodice(String codice) {
+    public void setCodice(final String codice) {
         this.codice = codice;
     }
 
@@ -62,7 +62,7 @@ public class LinkingCode {
         return dataScadenza;
     }
 
-    public void setDataScadenza(LocalDate dataScadenza) {
+    public void setDataScadenza(final LocalDate dataScadenza) {
         this.dataScadenza = dataScadenza;
     }
 
@@ -70,7 +70,7 @@ public class LinkingCode {
         return isUsato;
     }
 
-    public void setUsato(Boolean usato) {
+    public void setUsato(final Boolean usato) {
         isUsato = usato;
     }
 
@@ -78,7 +78,7 @@ public class LinkingCode {
         return pet;
     }
 
-    public void setPet(Pet pet) {
+    public void setPet(final Pet pet) {
         this.pet = pet;
     }
 

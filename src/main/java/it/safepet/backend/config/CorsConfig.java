@@ -12,7 +12,7 @@ public class CorsConfig {
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
-            public void addCorsMappings(CorsRegistry registry) {
+            public void addCorsMappings(final CorsRegistry registry) {
                 registry.addMapping("/**") // tutte le rotte
                         .allowedOriginPatterns("*") // consenti qualunque origine
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")

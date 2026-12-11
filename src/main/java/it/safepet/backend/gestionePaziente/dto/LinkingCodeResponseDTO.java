@@ -11,8 +11,8 @@ public class LinkingCodeResponseDTO {
     private boolean isScaduto;
     private boolean isUsato;
 
-    public static LinkingCodeResponseDTO from (LinkingCode linkingCode) {
-        LinkingCodeResponseDTO dto = new LinkingCodeResponseDTO();
+    public static LinkingCodeResponseDTO from (final LinkingCode linkingCode) {
+        final LinkingCodeResponseDTO dto = new LinkingCodeResponseDTO();
         dto.nomePet = linkingCode.getPet().getNome();
         dto.codice = linkingCode.getCodice();
         dto.dataScadenza = linkingCode.getDataScadenza();

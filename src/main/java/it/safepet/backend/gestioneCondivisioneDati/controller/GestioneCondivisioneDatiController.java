@@ -19,11 +19,11 @@ public class GestioneCondivisioneDatiController {
     private GestioneCondivisioneDatiService gestioneCondivisioneDatiService;
 
     @GetMapping("/pdf/{petId}")
-    public ResponseEntity<byte[]> downloadPdf(@PathVariable Long petId) {
+    public ResponseEntity<byte[]> downloadPdf(@PathVariable final Long petId) {
 
-        byte[] pdfBytes = gestioneCondivisioneDatiService.generaPdfPet(petId);
+        final byte[] pdfBytes = gestioneCondivisioneDatiService.generaPdfPet(petId);
 
-        HttpHeaders headers = new HttpHeaders();
+        final HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);
         headers.setContentDispositionFormData(
                 "attachment",

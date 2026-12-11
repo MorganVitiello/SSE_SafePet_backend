@@ -11,7 +11,7 @@ public class LoginRequestDTO {
     @NotBlank(message = "La password è obbligatoria")
     private String password;
 
-    public LoginRequestDTO(String email, String password) {
+    public LoginRequestDTO(final String email, final String password) {
         this.email = email;
         this.password = password;
     }
@@ -20,7 +20,7 @@ public class LoginRequestDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -28,7 +28,7 @@ public class LoginRequestDTO {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 }

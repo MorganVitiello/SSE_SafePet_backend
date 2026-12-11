@@ -11,8 +11,8 @@ public class CartellaClinicaResponseDTO {
     public CartellaClinicaResponseDTO() {
     }
 
-    public CartellaClinicaResponseDTO(List<VisitaMedicaResponseDTO> visiteMediche, List<PatologiaResponseDTO> patologie,
-                                      List<TerapiaResponseDTO> terapie, List<VaccinazioneResponseDTO> vaccinazioni) {
+    public CartellaClinicaResponseDTO(final List<VisitaMedicaResponseDTO> visiteMediche, final List<PatologiaResponseDTO> patologie,
+                                      final List<TerapiaResponseDTO> terapie, final List<VaccinazioneResponseDTO> vaccinazioni) {
         this.visiteMediche = visiteMediche;
         this.patologie = patologie;
         this.terapie = terapie;
@@ -23,7 +23,7 @@ public class CartellaClinicaResponseDTO {
         return visiteMediche;
     }
 
-    public void setVisiteMediche(List<VisitaMedicaResponseDTO> visiteMediche) {
+    public void setVisiteMediche(final List<VisitaMedicaResponseDTO> visiteMediche) {
         this.visiteMediche = visiteMediche;
     }
 
@@ -31,7 +31,7 @@ public class CartellaClinicaResponseDTO {
         return patologie;
     }
 
-    public void setPatologie(List<PatologiaResponseDTO> patologie) {
+    public void setPatologie(final List<PatologiaResponseDTO> patologie) {
         this.patologie = patologie;
     }
 
@@ -39,7 +39,7 @@ public class CartellaClinicaResponseDTO {
         return terapie;
     }
 
-    public void setTerapie(List<TerapiaResponseDTO> terapie) {
+    public void setTerapie(final List<TerapiaResponseDTO> terapie) {
         this.terapie = terapie;
     }
 
@@ -47,7 +47,7 @@ public class CartellaClinicaResponseDTO {
         return vaccinazioni;
     }
 
-    public void setVaccinazioni(List<VaccinazioneResponseDTO> vaccinazioni) {
+    public void setVaccinazioni(final List<VaccinazioneResponseDTO> vaccinazioni) {
         this.vaccinazioni = vaccinazioni;
     }
 }

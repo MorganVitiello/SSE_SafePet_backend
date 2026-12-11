@@ -51,17 +51,17 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
     private GestioneCartellaClinicaService gestioneCartellaClinicaService;
 
     @Transactional
-    public void aggiungiPaziente(PazienteRequestDTO paziente) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public void aggiungiPaziente(final PazienteRequestDTO paziente) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null || !Role.VETERINARIO.equals(currentUser.getRole())) {
             throw new UnauthorizedException("Accesso non autorizzato");
         }
 
-        Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+        final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new NotFoundException("Veterinario non trovato"));
 
-        LinkingCode linkingCode = linkingCodeRepository.findByCodice(paziente.getLinkingCode())
+        final LinkingCode linkingCode = linkingCodeRepository.findByCodice(paziente.getLinkingCode())
                 .orElseThrow(() -> new NotFoundException("Linking code non trovato"));
 
         if (linkingCode.getUsato()) {
@@ -74,7 +74,7 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
             );
         }
 
-        Pet pet = linkingCode.getPet();
+        final Pet pet = linkingCode.getPet();
         if (veterinario.getPetsAssociati().contains(pet)) {
             throw new ConflictException(
                     "Pet {" + pet.getId() + "} già associato al veterinario {" + veterinario.getId() + "}"
@@ -89,24 +89,24 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
     }
 
     @Override
-    public LinkingCodeResponseDTO generaLinkingCode(LinkingCodeRequestDTO linkingCodeRequestDTO) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public LinkingCodeResponseDTO generaLinkingCode(final LinkingCodeRequestDTO linkingCodeRequestDTO) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null || !Role.PROPRIETARIO.equals(currentUser.getRole())) {
             throw new UnauthorizedException("Accesso non autorizzato");
         }
 
-        Long petId =  linkingCodeRequestDTO.getPetId();
-        Pet pet = petRepository.findById(petId).orElseThrow(() -> new NotFoundException("Pet non trovato"));
+        final Long petId =  linkingCodeRequestDTO.getPetId();
+        final Pet pet = petRepository.findById(petId).orElseThrow(() -> new NotFoundException("Pet non trovato"));
 
         if (!pet.getProprietario().getId().equals(currentUser.getId())) {
             throw new UnauthorizedException("Non sei il proprietario di questo pet");
         }
 
-        Optional<LinkingCode> linkingCodeOpt = linkingCodeRepository.findByPetId(pet.getId());
+        final Optional<LinkingCode> linkingCodeOpt = linkingCodeRepository.findByPetId(pet.getId());
         linkingCodeOpt.ifPresent(code -> linkingCodeRepository.delete(code));
 
-        LinkingCode linkingCode = linkingCodeOpt.orElseGet(LinkingCode::new);
+        final LinkingCode linkingCode = linkingCodeOpt.orElseGet(LinkingCode::new);
         linkingCode.setUsato(false);
         linkingCode.setDataScadenza(LocalDate.now().plusMonths(6));
         linkingCode.setPet(pet);
@@ -125,15 +125,15 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
     private String generaCodice() {
         final SecureRandom random = new SecureRandom();
         final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        StringBuilder sb = new StringBuilder();
+        final StringBuilder sb = new StringBuilder(8);
 
-        for (int i = 0; i < 3; i++) {
-            int index = random.nextInt(LETTERS.length());
+        for (int i = 0; i < 3; ++i) {
+            final int index = random.nextInt(LETTERS.length());
             sb.append(LETTERS.charAt(index));
         }
 
-        for (int i = 0; i < 5; i++) {
-            int digit = random.nextInt(10); // 0-9
+        for (int i = 0; i < 5; ++i) {
+            final int digit = random.nextInt(10); // 0-9
             sb.append(digit);
         }
 
@@ -144,22 +144,22 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
     //   LISTA PAZIENTI (UGUALE A PRIMA)
     // ================================================================
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public List<PazienteResponseDTO> visualizzaListaPazienti() {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utente non autenticato.");
         }
 
-        Long idVeterinario = currentUser.getId();
+        final Long idVeterinario = currentUser.getId();
 
-        Veterinario vet = veterinarioRepository.findById(idVeterinario)
+        final Veterinario vet = veterinarioRepository.findById(idVeterinario)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Veterinario non trovato."
                 ));
 
-        List<Pet> pets = vet.getPetsAssociati();
+        final List<Pet> pets = vet.getPetsAssociati();
 
         if (pets.isEmpty()) {
             throw new ResponseStatusException(
@@ -173,8 +173,8 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
                 .collect(Collectors.toList());
     }
 
-    private PazienteResponseDTO convertPetToDTO(Pet pet) {
-        String proprietario = pet.getProprietario() != null
+    private PazienteResponseDTO convertPetToDTO(final Pet pet) {
+        final String proprietario = pet.getProprietario() != null
                 ? pet.getProprietario().getNome() + " " + pet.getProprietario().getCognome()
                 : "Sconosciuto";
 
@@ -192,22 +192,22 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
 
     @Override
     @Transactional(readOnly = true)
-    public DettagliResponseDTO visualizzaDettagliPaziente(Long petId) {
+    public DettagliResponseDTO visualizzaDettagliPaziente(final Long petId) {
 
         // 1. Utente loggato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Utente non autenticato.");
         }
 
         // 2. Recupero pet
-        Pet pet = petRepository.findById(petId)
+        final Pet pet = petRepository.findById(petId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Pet non trovato."
                 ));
 
         // 3. Controllo autorizzazione
-        boolean autorizzato = pet.getVeterinariAssociati().stream()
+        final boolean autorizzato = pet.getVeterinariAssociati().stream()
                 .anyMatch(v -> v.getId().equals(currentUser.getId()));
 
         if (!autorizzato) {
@@ -218,16 +218,16 @@ public class GestionePazienteServiceImpl implements GestionePazienteService {
         }
 
         // 4. Nome proprietario
-        String proprietario = pet.getProprietario() != null
+        final String proprietario = pet.getProprietario() != null
                 ? pet.getProprietario().getNome() + " " + pet.getProprietario().getCognome()
                 : "Sconosciuto";
 
         // 5. Cartella clinica completa
-        CartellaClinicaResponseDTO cartellaClinica =
+        final CartellaClinicaResponseDTO cartellaClinica =
                 gestioneCartellaClinicaService.getCartellaClinica(petId);
 
         // 6. Note del proprietario
-        List<InserimentoNoteResponseDTO> note =
+        final List<InserimentoNoteResponseDTO> note =
                 noteRepository.findByPetId(petId).stream()
                         .map(n -> new InserimentoNoteResponseDTO(
                                 n.getId(),

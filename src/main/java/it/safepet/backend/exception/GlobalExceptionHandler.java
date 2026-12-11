@@ -30,8 +30,8 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException.class,
             IllegalArgumentException.class
     })
-    public ProblemDetail handleBadRequest(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+    public ProblemDetail handleBadRequest(final Exception ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
         problem.setTitle("Bad Request");
         problem.setType(URI.create("https://httpstatuses.io/400"));
         problem.setProperty("timestamp", Instant.now());
@@ -42,8 +42,8 @@ public class GlobalExceptionHandler {
      * 401 Unauthorized – utente non autenticato
      */
     @ExceptionHandler(UnauthorizedException.class)
-    public ProblemDetail handleUnauthorized(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenziali non valide.");
+    public ProblemDetail handleUnauthorized(final Exception ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenziali non valide.");
         problem.setTitle("Unauthorized");
         problem.setType(URI.create("https://httpstatuses.io/401"));
         problem.setProperty("timestamp", Instant.now());
@@ -54,8 +54,8 @@ public class GlobalExceptionHandler {
      * 403 Forbidden – accesso negato a risorse protette
      */
     @ExceptionHandler(ForbiddenException.class)
-    public ProblemDetail handleForbidden(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Accesso negato.");
+    public ProblemDetail handleForbidden(final Exception ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Accesso negato.");
         problem.setTitle("Forbidden");
         problem.setType(URI.create("https://httpstatuses.io/403"));
         problem.setProperty("timestamp", Instant.now());
@@ -69,8 +69,8 @@ public class GlobalExceptionHandler {
             EntityNotFoundException.class,
             NotFoundException.class,
     })
-    public ProblemDetail handleNotFound(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+    public ProblemDetail handleNotFound(final Exception ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Resource Not Found");
         problem.setType(URI.create("https://httpstatuses.io/404"));
         problem.setProperty("timestamp", Instant.now());
@@ -84,8 +84,8 @@ public class GlobalExceptionHandler {
             DataIntegrityViolationException.class,
             ConflictException.class
     })
-    public ProblemDetail handleConflict(DataIntegrityViolationException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Violazione di vincoli di integrità dei dati.");
+    public ProblemDetail handleConflict(final DataIntegrityViolationException ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Violazione di vincoli di integrità dei dati.");
         problem.setTitle("Conflict");
         problem.setType(URI.create("https://httpstatuses.io/409"));
         problem.setProperty("timestamp", Instant.now());
@@ -97,8 +97,8 @@ public class GlobalExceptionHandler {
      * (già contiene l’HttpStatus corretto)
      */
     @ExceptionHandler(ResponseStatusException.class)
-    public ProblemDetail handleResponseStatus(ResponseStatusException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.getStatusCode(), ex.getReason());
+    public ProblemDetail handleResponseStatus(final ResponseStatusException ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.getStatusCode(), ex.getReason());
         problem.setTitle(ex.getStatusCode().toString());
         problem.setType(URI.create("https://httpstatuses.io/" + ex.getStatusCode().value()));
         problem.setProperty("timestamp", Instant.now());
@@ -109,8 +109,8 @@ public class GlobalExceptionHandler {
      * 500 Internal Server Error – fallback generico
      */
     @ExceptionHandler(Exception.class)
-    public ProblemDetail handleGeneric(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
+    public ProblemDetail handleGeneric(final Exception ex) {
+        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
         problem.setTitle("Internal Server Error");
         problem.setType(URI.create("https://httpstatuses.io/500"));
         problem.setProperty("timestamp", Instant.now());

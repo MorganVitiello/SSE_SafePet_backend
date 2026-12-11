@@ -96,10 +96,9 @@ public class GestioneCartellaClinicaController {
      */
     @PostMapping(value = "/creaVisitaMedica/{petId}",  consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<VisitaMedicaResponseDTO> creaVisitaMedica(
-            @PathVariable Long petId,
-            @ModelAttribute VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
+            @PathVariable final Long petId,
+            @ModelAttribute final VisitaMedicaRequestDTO visitaMedicaRequestDTO) {
         visitaMedicaRequestDTO.setPetId(petId);
-        System.out.println(visitaMedicaRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestioneVisitaMedicaService.creaVisitaMedica(visitaMedicaRequestDTO));
     }
@@ -130,7 +129,7 @@ public class GestioneCartellaClinicaController {
      * @return array di byte contenente il PDF, pronto per il download
      */
     @GetMapping("/visitaMedica/{id}/pdf")
-    public ResponseEntity<byte[]> getPdf(@PathVariable Long id) {
+    public ResponseEntity<byte[]> getPdf(@PathVariable final Long id) {
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("application/pdf"))
                 .header(HttpHeaders.CONTENT_DISPOSITION,
@@ -187,10 +186,9 @@ public class GestioneCartellaClinicaController {
      */
     @PostMapping("/aggiungiPatologia/{petId}")
     public ResponseEntity<PatologiaResponseDTO> creaPatologia(
-            @PathVariable Long petId,
-            @RequestBody PatologiaRequestDTO patologiaRequestDTO) {
+            @PathVariable final Long petId,
+            @RequestBody final PatologiaRequestDTO patologiaRequestDTO) {
         patologiaRequestDTO.setPetId(petId);
-        System.out.println(patologiaRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestionePatologiaService.creaPatologia(patologiaRequestDTO));
     }
@@ -253,11 +251,11 @@ public class GestioneCartellaClinicaController {
      */
     @PostMapping("/aggiungiVaccinazione/{petId}")
     public ResponseEntity<VaccinazioneResponseDTO> aggiungiVaccinazione(
-            @PathVariable Long petId,
-            @RequestBody VaccinazioneRequestDTO request) {
+            @PathVariable final Long petId,
+            @RequestBody final VaccinazioneRequestDTO request) {
 
 
-        VaccinazioneResponseDTO response =
+        final VaccinazioneResponseDTO response =
                 gestioneVaccinazioneService.aggiungiVaccinazione(petId, request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -308,19 +306,19 @@ public class GestioneCartellaClinicaController {
 
     @PostMapping ("/aggiungiTerapia/{petId}")
     public ResponseEntity<TerapiaResponseDTO> aggiungiTerapia(
-            @PathVariable Long petId,
-            @RequestBody TerapiaRequestDTO terapiaRequestDTO) {
+            @PathVariable final Long petId,
+            @RequestBody final TerapiaRequestDTO terapiaRequestDTO) {
         terapiaRequestDTO.setPetId(petId);
 
-        TerapiaResponseDTO terapiaResponseDTO =
+        final TerapiaResponseDTO terapiaResponseDTO =
                 gestioneTerapiaService.aggiungiTerapia(terapiaRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(terapiaResponseDTO);
     }
 
     //momentaneo, per provare su PostMan (quindi non serve Javadoc)
     @GetMapping("/cartellaClinica/{petId}")
-    public ResponseEntity<CartellaClinicaResponseDTO> getCartellaClinica(@PathVariable Long petId) {
-        CartellaClinicaResponseDTO dto = gestioneCartellaClinicaService.getCartellaClinica(petId);
+    public ResponseEntity<CartellaClinicaResponseDTO> getCartellaClinica(@PathVariable final Long petId) {
+        final CartellaClinicaResponseDTO dto = gestioneCartellaClinicaService.getCartellaClinica(petId);
         return ResponseEntity.ok(dto);
     }
 }

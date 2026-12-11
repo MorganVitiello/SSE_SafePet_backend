@@ -100,8 +100,8 @@ public class GestionePetController {
      * @see PetResponseDTO
      */
     @PostMapping(value = "/creaPet", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<PetResponseDTO> creaPet(@ModelAttribute NewPetDTO newPetDTO) throws IOException {
-        PetResponseDTO nuovoPet = gestionePetService.creaPet(newPetDTO);
+    public ResponseEntity<PetResponseDTO> creaPet(@ModelAttribute final NewPetDTO newPetDTO) throws IOException {
+        final PetResponseDTO nuovoPet = gestionePetService.creaPet(newPetDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(nuovoPet);
     }
 
@@ -151,7 +151,7 @@ public class GestionePetController {
      */
     @GetMapping("/visualizzaElencoPet")
     public ResponseEntity<List<VisualizzaPetResponseDTO>> visualizzaMieiPet() {
-        List<VisualizzaPetResponseDTO> pets = gestionePetService.visualizzaMieiPet();
+        final List<VisualizzaPetResponseDTO> pets = gestionePetService.visualizzaMieiPet();
         return ResponseEntity.ok(pets);
     }
 
@@ -206,12 +206,12 @@ public class GestionePetController {
      * @return {@link DettagliPetResponseDTO} contenente anagrafica, cartella clinica e note del proprietario
      */
     @GetMapping("/dettaglioPet/{petId}")
-    public ResponseEntity<DettagliPetResponseDTO> getDettaglioPet(@PathVariable Long petId) {
-        PetResponseDTO anagrafica = gestionePetService.getAnagraficaPet(petId);
-        CartellaClinicaResponseDTO cartellaClinica = gestioneCartellaClinicaService.getCartellaClinica(petId);
-        List<InserimentoNoteResponseDTO> note = gestionePetService.getNoteProprietario(petId);
+    public ResponseEntity<DettagliPetResponseDTO> getDettaglioPet(@PathVariable final Long petId) {
+        final PetResponseDTO anagrafica = gestionePetService.getAnagraficaPet(petId);
+        final CartellaClinicaResponseDTO cartellaClinica = gestioneCartellaClinicaService.getCartellaClinica(petId);
+        final List<InserimentoNoteResponseDTO> note = gestionePetService.getNoteProprietario(petId);
 
-        DettagliPetResponseDTO response = new DettagliPetResponseDTO(anagrafica, cartellaClinica, note);
+        final DettagliPetResponseDTO response = new DettagliPetResponseDTO(anagrafica, cartellaClinica, note);
         return ResponseEntity.ok(response);
     }
 
@@ -259,10 +259,9 @@ public class GestionePetController {
      */
     @PostMapping(value = "/creaNota/{petId}",  consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<InserimentoNoteResponseDTO> creaNota(
-            @PathVariable Long petId,
-            @RequestBody InserimentoNoteRequestDTO inserimentoNoteRequestDTO) throws IOException {
+            @PathVariable final Long petId,
+            @RequestBody final InserimentoNoteRequestDTO inserimentoNoteRequestDTO) throws IOException {
         inserimentoNoteRequestDTO.setPetId(petId);
-        System.out.println(inserimentoNoteRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(gestionePetService.creaNota(inserimentoNoteRequestDTO));
     }

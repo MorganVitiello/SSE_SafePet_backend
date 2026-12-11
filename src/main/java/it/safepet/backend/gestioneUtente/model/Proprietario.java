@@ -67,8 +67,8 @@ public class Proprietario {
     public Proprietario() {
     }
 
-    public Proprietario(String nome, String cognome, LocalDate dataNascita, String genere,
-                        String email, String password, String numeroTelefono, String indirizzoDomicilio) {
+    public Proprietario(final String nome, final String cognome, final LocalDate dataNascita, final String genere,
+                        final String email, final String password, final String numeroTelefono, final String indirizzoDomicilio) {
         this.nome = nome;
         this.cognome = cognome;
         this.dataNascita = dataNascita;
@@ -83,7 +83,7 @@ public class Proprietario {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -91,7 +91,7 @@ public class Proprietario {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -99,7 +99,7 @@ public class Proprietario {
         return cognome;
     }
 
-    public void setCognome(String cognome) {
+    public void setCognome(final String cognome) {
         this.cognome = cognome;
     }
 
@@ -107,7 +107,7 @@ public class Proprietario {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -115,7 +115,7 @@ public class Proprietario {
         return genere;
     }
 
-    public void setGenere(String genere) {
+    public void setGenere(final String genere) {
         this.genere = genere;
     }
 
@@ -123,7 +123,7 @@ public class Proprietario {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(final String password) {
         this.password = password;
     }
 
@@ -131,7 +131,7 @@ public class Proprietario {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
@@ -139,7 +139,7 @@ public class Proprietario {
         return numeroTelefono;
     }
 
-    public void setNumeroTelefono(String numeroTelefono) {
+    public void setNumeroTelefono(final String numeroTelefono) {
         this.numeroTelefono = numeroTelefono;
     }
 
@@ -147,7 +147,7 @@ public class Proprietario {
         return indirizzoDomicilio;
     }
 
-    public void setIndirizzoDomicilio(String indirizzoDomicilio) {
+    public void setIndirizzoDomicilio(final String indirizzoDomicilio) {
         this.indirizzoDomicilio = indirizzoDomicilio;
     }
 
@@ -155,7 +155,7 @@ public class Proprietario {
         return pets;
     }
 
-    public void setPets(List<Pet> pets) {
+    public void setPets(final List<Pet> pets) {
         this.pets = pets;
     }
 
@@ -163,7 +163,7 @@ public class Proprietario {
         return recensioni;
     }
 
-    public void setRecensioni(List<Recensione> recensioni) {
+    public void setRecensioni(final List<Recensione> recensioni) {
         this.recensioni = recensioni;
     }
 
@@ -171,7 +171,7 @@ public class Proprietario {
         return veterinariPreferiti;
     }
 
-    public void setVeterinariPreferiti(List<Veterinario> veterinariPreferiti) {
+    public void setVeterinariPreferiti(final List<Veterinario> veterinariPreferiti) {
         this.veterinariPreferiti = veterinariPreferiti;
     }
 }

@@ -45,7 +45,7 @@ public class Vaccinazione extends RecordMedico {
         return tipologia;
     }
 
-    public void setTipologia(String tipologia) {
+    public void setTipologia(final String tipologia) {
         this.tipologia = tipologia;
     }
 
@@ -53,7 +53,7 @@ public class Vaccinazione extends RecordMedico {
         return dataDiSomministrazione;
     }
 
-    public void setDataDiSomministrazione(LocalDate dataDiSomministrazione) {
+    public void setDataDiSomministrazione(final LocalDate dataDiSomministrazione) {
         this.dataDiSomministrazione = dataDiSomministrazione;
     }
 
@@ -61,7 +61,7 @@ public class Vaccinazione extends RecordMedico {
         return doseSomministrata;
     }
 
-    public void setDoseSomministrata(Float doseSomministrata) {
+    public void setDoseSomministrata(final Float doseSomministrata) {
         this.doseSomministrata = doseSomministrata;
     }
 
@@ -69,7 +69,7 @@ public class Vaccinazione extends RecordMedico {
         return viaDiSomministrazione;
     }
 
-    public void setViaDiSomministrazione(Somministrazione viaDiSomministrazione) {
+    public void setViaDiSomministrazione(final Somministrazione viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
@@ -77,7 +77,7 @@ public class Vaccinazione extends RecordMedico {
         return effettiCollaterali;
     }
 
-    public void setEffettiCollaterali(String effettiCollaterali) {
+    public void setEffettiCollaterali(final String effettiCollaterali) {
         this.effettiCollaterali = effettiCollaterali;
     }
 
@@ -85,7 +85,7 @@ public class Vaccinazione extends RecordMedico {
         return richiamoPrevisto;
     }
 
-    public void setRichiamoPrevisto(LocalDate richiamoPrevisto) {
+    public void setRichiamoPrevisto(final LocalDate richiamoPrevisto) {
         this.richiamoPrevisto = richiamoPrevisto;
     }
 }

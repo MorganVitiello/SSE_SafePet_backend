@@ -37,20 +37,20 @@ public class DettagliResponseDTO {
 
 
     // ======== COSTRUTTORE COMPLETO ========
-    public DettagliResponseDTO(Long id,
-                                       String nome,
-                                       String sesso,
-                                       String specie,
-                                       String razza,
-                                       LocalDate dataNascita,
-                                       Double peso,
-                                       String coloreMantello,
-                                       String microchip,
-                                       Boolean sterilizzato,
-                                       String proprietarioCompleto,
-                                       byte[] foto,
-                                       CartellaClinicaResponseDTO cartellaClinica,
-                                       List<InserimentoNoteResponseDTO> noteProprietario) {
+    public DettagliResponseDTO(final Long id,
+                               final String nome,
+                               final String sesso,
+                               final String specie,
+                               final String razza,
+                               final LocalDate dataNascita,
+                               final Double peso,
+                               final String coloreMantello,
+                               final String microchip,
+                               final Boolean sterilizzato,
+                               final String proprietarioCompleto,
+                               final byte[] foto,
+                               final CartellaClinicaResponseDTO cartellaClinica,
+                               final List<InserimentoNoteResponseDTO> noteProprietario) {
 
         this.id = id;
         this.nome = nome;
@@ -75,44 +75,44 @@ public class DettagliResponseDTO {
     // ======== GETTER & SETTER ========
 
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public void setId(final Long id) { this.id = id; }
 
     public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public void setNome(final String nome) { this.nome = nome; }
 
     public String getSesso() { return sesso; }
-    public void setSesso(String sesso) { this.sesso = sesso; }
+    public void setSesso(final String sesso) { this.sesso = sesso; }
 
     public String getSpecie() { return specie; }
-    public void setSpecie(String specie) { this.specie = specie; }
+    public void setSpecie(final String specie) { this.specie = specie; }
 
     public String getRazza() { return razza; }
-    public void setRazza(String razza) { this.razza = razza; }
+    public void setRazza(final String razza) { this.razza = razza; }
 
     public LocalDate getDataNascita() { return dataNascita; }
-    public void setDataNascita(LocalDate dataNascita) { this.dataNascita = dataNascita; }
+    public void setDataNascita(final LocalDate dataNascita) { this.dataNascita = dataNascita; }
 
     public Double getPeso() { return peso; }
-    public void setPeso(Double peso) { this.peso = peso; }
+    public void setPeso(final Double peso) { this.peso = peso; }
 
     public String getColoreMantello() { return coloreMantello; }
-    public void setColoreMantello(String coloreMantello) { this.coloreMantello = coloreMantello; }
+    public void setColoreMantello(final String coloreMantello) { this.coloreMantello = coloreMantello; }
 
     public String getMicrochip() { return microchip; }
-    public void setMicrochip(String microchip) { this.microchip = microchip; }
+    public void setMicrochip(final String microchip) { this.microchip = microchip; }
 
     public Boolean getSterilizzato() { return sterilizzato; }
-    public void setSterilizzato(Boolean sterilizzato) { this.sterilizzato = sterilizzato; }
+    public void setSterilizzato(final Boolean sterilizzato) { this.sterilizzato = sterilizzato; }
 
     public String getProprietarioCompleto() { return proprietarioCompleto; }
-    public void setProprietarioCompleto(String proprietarioCompleto) { this.proprietarioCompleto = proprietarioCompleto; }
+    public void setProprietarioCompleto(final String proprietarioCompleto) { this.proprietarioCompleto = proprietarioCompleto; }
 
     public String getFotoBase64() { return fotoBase64; }
-    public void setFotoBase64(String fotoBase64) { this.fotoBase64 = fotoBase64; }
+    public void setFotoBase64(final String fotoBase64) { this.fotoBase64 = fotoBase64; }
 
     public CartellaClinicaResponseDTO getCartellaClinica() { return cartellaClinica; }
-    public void setCartellaClinica(CartellaClinicaResponseDTO cartellaClinica) { this.cartellaClinica = cartellaClinica; }
+    public void setCartellaClinica(final CartellaClinicaResponseDTO cartellaClinica) { this.cartellaClinica = cartellaClinica; }
 
     public List<InserimentoNoteResponseDTO> getNoteProprietario() { return noteProprietario; }
-    public void setNoteProprietario(List<InserimentoNoteResponseDTO> noteProprietario) { this.noteProprietario = noteProprietario; }
+    public void setNoteProprietario(final List<InserimentoNoteResponseDTO> noteProprietario) { this.noteProprietario = noteProprietario; }
 }

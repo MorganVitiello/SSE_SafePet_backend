@@ -30,23 +30,23 @@ public class GestioneTerapiaServiceImpl implements GestioneTerapiaService {
 
     @Override
     @Transactional
-    public TerapiaResponseDTO aggiungiTerapia(TerapiaRequestDTO dto) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public TerapiaResponseDTO aggiungiTerapia(final TerapiaRequestDTO dto) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         if (currentUser == null || !Role.VETERINARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
-        Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
+        final Veterinario veterinario = veterinarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Veterinario non trovato"));
 
-        Pet pet = petRepository.findById(dto.getPetId())
+        final Pet pet = petRepository.findById(dto.getPetId())
                 .orElseThrow(() -> new RuntimeException("Pet non trovato"));
 
         if (!petRepository.verificaAssociazionePetVeterinario(pet.getId(), veterinario.getId())) {
             throw new RuntimeException("Il pet non è un paziente del veterinario");
         }
 
-        Terapia terapia = new Terapia();
+        final Terapia terapia = new Terapia();
         terapia.setVeterinario(veterinario);
         terapia.setPet(pet);
         terapia.setNome(dto.getNome());
@@ -58,7 +58,7 @@ public class GestioneTerapiaServiceImpl implements GestioneTerapiaService {
         terapia.setFrequenza(dto.getFrequenza());
         terapia.setMotivo(dto.getMotivo());
 
-        Terapia saved = terapiaRepository.save(terapia);
+        final Terapia saved = terapiaRepository.save(terapia);
 
         return new TerapiaResponseDTO(
                 saved.getId(),

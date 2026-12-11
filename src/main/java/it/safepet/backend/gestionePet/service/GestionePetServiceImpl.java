@@ -40,16 +40,16 @@ public class GestionePetServiceImpl implements GestionePetService {
     private NoteProprietarioRepository noteProprietarioRepository;
 
     @Override
-    public PetResponseDTO creaPet(@Valid NewPetDTO newPetDTO) throws IOException {
+    public PetResponseDTO creaPet(@Valid final NewPetDTO newPetDTO) throws IOException {
 
         // Verifica autenticazione
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (checkUser(currentUser)) {
             throw new RuntimeException("Accesso non autorizzato");
         }
 
         // Recupera il proprietario dal DB
-        Proprietario proprietario = proprietarioRepository
+        final Proprietario proprietario = proprietarioRepository
                 .findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Proprietario non trovato"));
 
@@ -65,7 +65,7 @@ public class GestionePetServiceImpl implements GestionePetService {
             }
         }
         // Creazione pet
-        Pet pet = new Pet();
+        final Pet pet = new Pet();
         pet.setNome(newPetDTO.getNome());
         pet.setMicrochip(newPetDTO.getMicrochip());
         pet.setRazza(newPetDTO.getRazza());
@@ -80,7 +80,7 @@ public class GestionePetServiceImpl implements GestionePetService {
         pet.setProprietario(proprietario);
 
         // Validazione foto
-        MultipartFile image = newPetDTO.getFoto();
+        final MultipartFile image = newPetDTO.getFoto();
         if (image != null && !image.isEmpty()) {
             if (!checkImageContentType(image.getContentType())) {
                 throw new RuntimeException("Formato immagine non valido: sono ammessi JPG o PNG");
@@ -89,7 +89,7 @@ public class GestionePetServiceImpl implements GestionePetService {
         }
 
         // Salvataggio
-        Pet savedPet = petRepository.save(pet);
+        final Pet savedPet = petRepository.save(pet);
 
         // Response DTO
         return new PetResponseDTO(
@@ -108,9 +108,10 @@ public class GestionePetServiceImpl implements GestionePetService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<VisualizzaPetResponseDTO> visualizzaMieiPet() {
         // Recupera l’utente autenticato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new RuntimeException("Accesso non autorizzato: nessun utente autenticato");
         }
@@ -134,9 +135,9 @@ public class GestionePetServiceImpl implements GestionePetService {
 
     @Override
     @Transactional(readOnly = true)
-    public PetResponseDTO getAnagraficaPet(Long petId) {
+    public PetResponseDTO getAnagraficaPet(final Long petId) {
         // Recupera l’utente autenticato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new RuntimeException("Accesso non autorizzato: nessun utente autenticato");
         }
@@ -145,7 +146,7 @@ public class GestionePetServiceImpl implements GestionePetService {
             throw new RuntimeException("Accesso negato: solo i proprietari possono visualizzare i propri animali");
         }
         // Recupera il pet dal repository
-        Pet pet = petRepository.findById(petId)
+        final Pet pet = petRepository.findById(petId)
                 .orElseThrow(() -> new RuntimeException("Pet non trovato"));
 
         return new PetResponseDTO(
@@ -164,37 +165,34 @@ public class GestionePetServiceImpl implements GestionePetService {
     }
 
     @Transactional
-    public InserimentoNoteResponseDTO creaNota(@Valid InserimentoNoteRequestDTO inserimentoNoteRequestDTO) {
+    public InserimentoNoteResponseDTO creaNota(@Valid final InserimentoNoteRequestDTO inserimentoNoteRequestDTO) {
         //utente autenticato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
 
         //controllo che l'utente sia un proprietario
         if (currentUser == null || !Role.PROPRIETARIO.equals(currentUser.getRole())) {
             throw new RuntimeException("Accesso non autorizzato");
         }
-        Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
+        final Proprietario proprietario = proprietarioRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new RuntimeException("Proprietario non trovato"));
 
         //controllo se esiste il pet
-        Optional<Pet> opPet = petRepository.findById(inserimentoNoteRequestDTO.getPetId());
+        final Optional<Pet> opPet = petRepository.findById(inserimentoNoteRequestDTO.getPetId());
         if (opPet.isEmpty()) {
             throw new RuntimeException("Pet non trovato");
         }
 
         //controllo che il pet appartenga al proprietario loggato
-        if (!petRepository.findById(opPet.get().getId()).get().getProprietario().getId().equals(proprietario.getId())) {
+        if (!opPet.get().getProprietario().getId().equals(proprietario.getId())) {
             throw new RuntimeException("Il pet non appartiene all'utente corrente");
         }
 
-        //arrivato qui, se si è un proprietario, e se il pet appartiene ad esso
-        //potrà inserire la nota
-
-        NoteProprietario noteProprietario = new NoteProprietario();
+        final NoteProprietario noteProprietario = new NoteProprietario();
         noteProprietario.setTitolo(inserimentoNoteRequestDTO.getTitolo());
         noteProprietario.setDescrizione(inserimentoNoteRequestDTO.getDescrizione());
         noteProprietario.setPet(opPet.get());
 
-        NoteProprietario newNota = noteProprietarioRepository.save(noteProprietario);
+        final NoteProprietario newNota = noteProprietarioRepository.save(noteProprietario);
 
         return new InserimentoNoteResponseDTO(
                 newNota.getId(),
@@ -210,8 +208,8 @@ public class GestionePetServiceImpl implements GestionePetService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<InserimentoNoteResponseDTO> getNoteProprietario(Long petId) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public List<InserimentoNoteResponseDTO> getNoteProprietario(final Long petId) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new RuntimeException("Accesso non autorizzato: nessun utente autenticato");
         }
@@ -221,31 +219,19 @@ public class GestionePetServiceImpl implements GestionePetService {
         }
 
         // Verifica che il pet appartenga al proprietario
-        boolean autorizzato = petRepository.existsByIdAndProprietarioId(petId, currentUser.getId());
+        final boolean autorizzato = petRepository.existsByIdAndProprietarioId(petId, currentUser.getId());
         if (!autorizzato) {
             throw new RuntimeException("Accesso negato: il pet non appartiene al proprietario autenticato");
         }
 
-        List<NoteProprietario> noteList = noteProprietarioRepository.findByPetId(petId);
-
-        return noteList.stream()
-                .map(n -> new InserimentoNoteResponseDTO(
-                        n.getId(),
-                        n.getTitolo(),
-                        n.getDescrizione(),
-                        n.getPet().getId(),
-                        n.getPet().getNome(),
-                        n.getPet().getProprietario().getId(),
-                        n.getPet().getProprietario().getNome() + " " + n.getPet().getProprietario().getCognome()
-                ))
-                .toList();
+        return noteProprietarioRepository.findNoteDTOByPetId(petId);
     }
 
-    private boolean checkUser(AuthenticatedUser user) {
+    private boolean checkUser(final AuthenticatedUser user) {
         return user == null || !Role.PROPRIETARIO.equals(user.getRole());
     }
 
-    private boolean checkImageContentType(String contentType) {
+    private boolean checkImageContentType(final String contentType) {
         return contentType != null &&
                 (contentType.equalsIgnoreCase("image/jpg") ||
                         contentType.equalsIgnoreCase("image/png"));

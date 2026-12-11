@@ -10,8 +10,8 @@ public class ElencoResponseDTO {
     private String telefonoClinica;
     private Double mediaRecensioni;
 
-    public ElencoResponseDTO(Long idVeterinario, String nomeVeterinario, String cognomeVeterinario, Long idClinica,
-                             String nomeClinica, String indirizzoClinica, String telefonoClinica, Double mediaRecensioni) {
+    public ElencoResponseDTO(final Long idVeterinario, final String nomeVeterinario, final String cognomeVeterinario, final Long idClinica,
+                             final String nomeClinica, final String indirizzoClinica, final String telefonoClinica, final Double mediaRecensioni) {
         this.idVeterinario = idVeterinario;
         this.nomeVeterinario = nomeVeterinario;
         this.cognomeVeterinario = cognomeVeterinario;
@@ -26,7 +26,7 @@ public class ElencoResponseDTO {
         return idVeterinario;
     }
 
-    public void setIdVeterinario(Long idVeterinario) {
+    public void setIdVeterinario(final Long idVeterinario) {
         this.idVeterinario = idVeterinario;
     }
 
@@ -34,7 +34,7 @@ public class ElencoResponseDTO {
         return nomeVeterinario;
     }
 
-    public void setNomeVeterinario(String nomeVeterinario) {
+    public void setNomeVeterinario(final String nomeVeterinario) {
         this.nomeVeterinario = nomeVeterinario;
     }
 
@@ -42,7 +42,7 @@ public class ElencoResponseDTO {
         return cognomeVeterinario;
     }
 
-    public void setCognomeVeterinario(String cognomeVeterinario) {
+    public void setCognomeVeterinario(final String cognomeVeterinario) {
         this.cognomeVeterinario = cognomeVeterinario;
     }
 
@@ -50,7 +50,7 @@ public class ElencoResponseDTO {
         return idClinica;
     }
 
-    public void setIdClinica(Long idClinica) {
+    public void setIdClinica(final Long idClinica) {
         this.idClinica = idClinica;
     }
 
@@ -58,7 +58,7 @@ public class ElencoResponseDTO {
         return nomeClinica;
     }
 
-    public void setNomeClinica(String nomeClinica) {
+    public void setNomeClinica(final String nomeClinica) {
         this.nomeClinica = nomeClinica;
     }
 
@@ -66,7 +66,7 @@ public class ElencoResponseDTO {
         return indirizzoClinica;
     }
 
-    public void setIndirizzoClinica(String indirizzoClinica) {
+    public void setIndirizzoClinica(final String indirizzoClinica) {
         this.indirizzoClinica = indirizzoClinica;
     }
 
@@ -74,7 +74,7 @@ public class ElencoResponseDTO {
         return telefonoClinica;
     }
 
-    public void setTelefonoClinica(String telefonoClinica) {
+    public void setTelefonoClinica(final String telefonoClinica) {
         this.telefonoClinica = telefonoClinica;
     }
 
@@ -82,7 +82,7 @@ public class ElencoResponseDTO {
         return mediaRecensioni;
     }
 
-    public void setMediaRecensioni(Double mediaRecensioni) {
+    public void setMediaRecensioni(final Double mediaRecensioni) {
         this.mediaRecensioni = mediaRecensioni;
     }
 }

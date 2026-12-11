@@ -33,8 +33,8 @@ public class AnalisiDermatologicaController {
      * @throws IOException Se si verifica un errore durante l'elaborazione dell'immagine.
      */
     @PostMapping(value = "/analizza", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(@RequestPart("image") MultipartFile image) throws IOException {
-        byte[] bytes = image.getBytes();
+    public RisultatoDiagnosiDTO avviaAnalisiDermatologica(@RequestPart("image") final MultipartFile image) throws IOException {
+        final byte[] bytes = image.getBytes();
         return analisiDermatologicaService.avviaAnalisiDermatologica(bytes);
     }
 

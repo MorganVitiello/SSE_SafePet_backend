@@ -9,7 +9,7 @@ public class AuthResponseDTO {
     private String email;
     private Role role;
 
-    public AuthResponseDTO(String token, Long userId, String email, Role role) {
+    public AuthResponseDTO(final String token, final Long userId, final String email, final Role role) {
         this.token = token;
         this.userId = userId;
         this.email = email;
@@ -20,7 +20,7 @@ public class AuthResponseDTO {
         return token;
     }
 
-    public void setToken(String token) {
+    public void setToken(final String token) {
         this.token = token;
     }
 
@@ -28,7 +28,7 @@ public class AuthResponseDTO {
         return tokenType;
     }
 
-    public void setTokenType(String tokenType) {
+    public void setTokenType(final String tokenType) {
         this.tokenType = tokenType;
     }
 
@@ -36,7 +36,7 @@ public class AuthResponseDTO {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(final Long userId) {
         this.userId = userId;
     }
 
@@ -44,11 +44,11 @@ public class AuthResponseDTO {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(final String email) {
         this.email = email;
     }
 
     public Role getRole() { return role; }
 
-    public void setRole(Role role) { this.role = role; }
+    public void setRole(final Role role) { this.role = role; }
 }

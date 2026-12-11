@@ -22,9 +22,9 @@ public class TerapiaResponseDTO {
     public TerapiaResponseDTO() {
     }
 
-    public TerapiaResponseDTO(Long terapiaId, String nome, Long petId, Long veterinarioId,
-                              String formaFarmaceutica, String dosaggio, String posologia, String viaDiSomministrazione,
-                              String durata, String frequenza, String motivo, String nomeVeterinarioCompleto) {
+    public TerapiaResponseDTO(final Long terapiaId, final String nome, final Long petId, final Long veterinarioId,
+                              final String formaFarmaceutica, final String dosaggio, final String posologia, final String viaDiSomministrazione,
+                              final String durata, final String frequenza, final String motivo, final String nomeVeterinarioCompleto) {
         this.terapiaId = terapiaId;
         this.nome = nome;
         this.petId = petId;
@@ -43,7 +43,7 @@ public class TerapiaResponseDTO {
         return terapiaId;
     }
 
-    public void setTerapiaId(Long terapiaId) {
+    public void setTerapiaId(final Long terapiaId) {
         this.terapiaId = terapiaId;
     }
 
@@ -51,7 +51,7 @@ public class TerapiaResponseDTO {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -59,7 +59,7 @@ public class TerapiaResponseDTO {
         return petId;
     }
 
-    public void setPetId(Long petId) {
+    public void setPetId(final Long petId) {
         this.petId = petId;
     }
 
@@ -67,7 +67,7 @@ public class TerapiaResponseDTO {
         return veterinarioId;
     }
 
-    public void setVeterinarioId(Long veterinarioId) {
+    public void setVeterinarioId(final Long veterinarioId) {
         this.veterinarioId = veterinarioId;
     }
 
@@ -75,7 +75,7 @@ public class TerapiaResponseDTO {
         return formaFarmaceutica;
     }
 
-    public void setFormaFarmaceutica(String formaFarmaceutica) {
+    public void setFormaFarmaceutica(final String formaFarmaceutica) {
         this.formaFarmaceutica = formaFarmaceutica;
     }
 
@@ -83,7 +83,7 @@ public class TerapiaResponseDTO {
         return dosaggio;
     }
 
-    public void setDosaggio(String dosaggio) {
+    public void setDosaggio(final String dosaggio) {
         this.dosaggio = dosaggio;
     }
 
@@ -91,7 +91,7 @@ public class TerapiaResponseDTO {
         return posologia;
     }
 
-    public void setPosologia(String posologia) {
+    public void setPosologia(final String posologia) {
         this.posologia = posologia;
     }
 
@@ -99,7 +99,7 @@ public class TerapiaResponseDTO {
         return viaDiSomministrazione;
     }
 
-    public void setViaDiSomministrazione(String viaDiSomministrazione) {
+    public void setViaDiSomministrazione(final String viaDiSomministrazione) {
         this.viaDiSomministrazione = viaDiSomministrazione;
     }
 
@@ -107,7 +107,7 @@ public class TerapiaResponseDTO {
         return durata;
     }
 
-    public void setDurata(String durata) {
+    public void setDurata(final String durata) {
         this.durata = durata;
     }
 
@@ -115,7 +115,7 @@ public class TerapiaResponseDTO {
         return frequenza;
     }
 
-    public void setFrequenza(String frequenza) {
+    public void setFrequenza(final String frequenza) {
         this.frequenza = frequenza;
     }
 
@@ -123,7 +123,7 @@ public class TerapiaResponseDTO {
         return motivo;
     }
 
-    public void setMotivo(String motivo) {
+    public void setMotivo(final String motivo) {
         this.motivo = motivo;
     }
 
@@ -131,11 +131,11 @@ public class TerapiaResponseDTO {
         return nomeVeterinarioCompleto;
     }
 
-    public void setNomeVeterinarioCompleto(String nomeVeterinarioCompleto) {
+    public void setNomeVeterinarioCompleto(final String nomeVeterinarioCompleto) {
         this.nomeVeterinarioCompleto = nomeVeterinarioCompleto;
     }
 
-    public static TerapiaResponseDTO from(Terapia terapia) {
+    public static TerapiaResponseDTO from(final Terapia terapia) {
         return new TerapiaResponseDTO(
                 terapia.getId(),
                 terapia.getNome(),

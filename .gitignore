@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+dependency-reduced-pom.xml
+
+# JMeter
+jmeter/*.csv
+*.jtl
+jmeter.log

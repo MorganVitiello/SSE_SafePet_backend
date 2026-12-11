@@ -51,8 +51,8 @@ public class OrarioDiApertura {
     public OrarioDiApertura() {
     }
 
-    public OrarioDiApertura(Giorno giorno, LocalTime orarioApertura, LocalTime orarioChiusura,
-                            Boolean isAperto24h, Clinica clinica) {
+    public OrarioDiApertura(final Giorno giorno, final LocalTime orarioApertura, final LocalTime orarioChiusura,
+                            final Boolean isAperto24h, final Clinica clinica) {
         this.giorno = giorno;
         this.orarioApertura = orarioApertura;
         this.orarioChiusura = orarioChiusura;
@@ -64,7 +64,7 @@ public class OrarioDiApertura {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -72,7 +72,7 @@ public class OrarioDiApertura {
         return giorno;
     }
 
-    public void setGiorno(Giorno giorno) {
+    public void setGiorno(final Giorno giorno) {
         this.giorno = giorno;
     }
 
@@ -80,7 +80,7 @@ public class OrarioDiApertura {
         return orarioApertura;
     }
 
-    public void setOrarioApertura(LocalTime orarioApertura) {
+    public void setOrarioApertura(final LocalTime orarioApertura) {
         this.orarioApertura = orarioApertura;
     }
 
@@ -88,7 +88,7 @@ public class OrarioDiApertura {
         return orarioChiusura;
     }
 
-    public void setOrarioChiusura(LocalTime orarioChiusura) {
+    public void setOrarioChiusura(final LocalTime orarioChiusura) {
         this.orarioChiusura = orarioChiusura;
     }
 
@@ -96,7 +96,7 @@ public class OrarioDiApertura {
         return isAperto24h;
     }
 
-    public void setAperto24h(Boolean aperto24h) {
+    public void setAperto24h(final Boolean aperto24h) {
         isAperto24h = aperto24h;
     }
 
@@ -104,7 +104,7 @@ public class OrarioDiApertura {
         return clinica;
     }
 
-    public void setClinica(Clinica clinica) {
+    public void setClinica(final Clinica clinica) {
         this.clinica = clinica;
     }
 }

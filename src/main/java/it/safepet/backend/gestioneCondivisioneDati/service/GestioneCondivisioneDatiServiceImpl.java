@@ -45,10 +45,10 @@ public class GestioneCondivisioneDatiServiceImpl implements GestioneCondivisione
 
     @Override
     @Transactional(readOnly = true)
-    public CondivisioneDatiPetResponseDTO getDatiCompletiPet(Long petId) {
+    public CondivisioneDatiPetResponseDTO getDatiCompletiPet(final Long petId) {
 
         // Recupera utente autenticato
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new UnauthorizedException("Accesso non autorizzato: nessun utente autenticato");
         }
@@ -59,7 +59,7 @@ public class GestioneCondivisioneDatiServiceImpl implements GestioneCondivisione
         }
 
         // Recupera pet e controlla che appartenga al proprietario loggato
-        Pet petEntity = petRepository.findById(petId)
+        final Pet petEntity = petRepository.findById(petId)
                 .orElseThrow(() -> new NotFoundException("Pet non trovato"));
 
         if (!petEntity.getProprietario().getId().equals(currentUser.getId())) {
@@ -67,9 +67,9 @@ public class GestioneCondivisioneDatiServiceImpl implements GestioneCondivisione
         }
 
         // Recupera DTO già pronti dagli altri service
-        PetResponseDTO petDTO = gestionePetService.getAnagraficaPet(petId);
-        CartellaClinicaResponseDTO cartellaDTO = gestioneCartellaClinicaService.getCartellaClinica(petId);
-        ProprietarioResponseDTO proprietarioDTO = gestioneUtenteService.getProprietario(petEntity.getProprietario().getId());
+        final PetResponseDTO petDTO = gestionePetService.getAnagraficaPet(petId);
+        final CartellaClinicaResponseDTO cartellaDTO = gestioneCartellaClinicaService.getCartellaClinica(petId);
+        final ProprietarioResponseDTO proprietarioDTO = gestioneUtenteService.getProprietario(petEntity.getProprietario().getId());
 
         // Costruzione DTO aggregato aggiornato
         return new CondivisioneDatiPetResponseDTO(
@@ -82,16 +82,16 @@ public class GestioneCondivisioneDatiServiceImpl implements GestioneCondivisione
     //     GENERAZIONE PDF (con HTML)
     @Override
     @Transactional(readOnly = true)
-    public byte[] generaPdfPet(Long petId) {
+    public byte[] generaPdfPet(final Long petId) {
 
         // 🔐 Anche qui serve il controllo autorizzazione
-        CondivisioneDatiPetResponseDTO dto = getDatiCompletiPet(petId);
+        final CondivisioneDatiPetResponseDTO dto = getDatiCompletiPet(petId);
 
-        String html = htmlBuilder.buildHtmlCSS(dto);
+        final String html = htmlBuilder.buildHtmlCSS(dto);
 
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 
-            PdfRendererBuilder builder = new PdfRendererBuilder();
+            final PdfRendererBuilder builder = new PdfRendererBuilder();
             builder.useFastMode();
             builder.withHtmlContent(html, null);
             builder.toStream(out);
@@ -99,7 +99,7 @@ public class GestioneCondivisioneDatiServiceImpl implements GestioneCondivisione
 
             return out.toByteArray();
 
-        } catch (Exception e) {
+        } catch (final Exception e) {
             throw new RuntimeException("Errore generazione PDF: " + e.getMessage());
         }
     }

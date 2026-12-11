@@ -70,7 +70,7 @@ public class GestionePazienteController {
      * @see PazienteRequestDTO
      */
     @PostMapping("/aggiungiPaziente")
-    public void aggiungiPaziente (@RequestBody PazienteRequestDTO pazienteRequestDTO) {
+    public void aggiungiPaziente (@RequestBody final PazienteRequestDTO pazienteRequestDTO) {
         gestionePazienteService.aggiungiPaziente(pazienteRequestDTO);
     }
 
@@ -124,7 +124,7 @@ public class GestionePazienteController {
      * @see LinkingCodeResponseDTO
      */
     @PostMapping("/generaLinkingCode")
-    public ResponseEntity<LinkingCodeResponseDTO> generaLinkingCode (@RequestBody LinkingCodeRequestDTO linkingCodeRequestDTO) {
+    public ResponseEntity<LinkingCodeResponseDTO> generaLinkingCode (@RequestBody final LinkingCodeRequestDTO linkingCodeRequestDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(gestionePazienteService.generaLinkingCode(linkingCodeRequestDTO));
     }
 
@@ -159,7 +159,7 @@ public class GestionePazienteController {
      * @return DettagliResponseDTO con tutte le informazioni anagrafiche e foto
      */
     @GetMapping("/dettagli/{petId}")
-    public DettagliResponseDTO visualizzaDettagliPaziente(@PathVariable Long petId) {
+    public DettagliResponseDTO visualizzaDettagliPaziente(@PathVariable final Long petId) {
         return gestionePazienteService.visualizzaDettagliPaziente(petId);
     }
 

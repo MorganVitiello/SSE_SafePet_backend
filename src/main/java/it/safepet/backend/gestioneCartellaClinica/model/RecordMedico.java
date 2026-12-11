@@ -42,7 +42,7 @@ public abstract class RecordMedico {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -50,7 +50,7 @@ public abstract class RecordMedico {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -58,7 +58,7 @@ public abstract class RecordMedico {
         return pet;
     }
 
-    public void setPet(Pet pet) {
+    public void setPet(final Pet pet) {
         this.pet = pet;
     }
 
@@ -66,7 +66,7 @@ public abstract class RecordMedico {
         return veterinario;
     }
 
-    public void setVeterinario(Veterinario veterinario) {
+    public void setVeterinario(final Veterinario veterinario) {
         this.veterinario = veterinario;
     }
 }

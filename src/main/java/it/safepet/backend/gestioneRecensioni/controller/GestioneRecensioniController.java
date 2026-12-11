@@ -70,10 +70,10 @@ public class GestioneRecensioniController {
      */
     @PostMapping("/veterinari/{idVeterinario}/recensioni")
     public ResponseEntity<RecensioneResponseDTO> creaRecensione(
-            @PathVariable Long idVeterinario,
-            @Valid @RequestBody NewRecensioneDTO newRecensioneDTO) throws Exception {
+            @PathVariable final Long idVeterinario,
+            @Valid @RequestBody final NewRecensioneDTO newRecensioneDTO) throws Exception {
 
-        RecensioneResponseDTO response = gestioneRecensioniService.creaRecensione(idVeterinario, newRecensioneDTO);
+        final RecensioneResponseDTO response = gestioneRecensioniService.creaRecensione(idVeterinario, newRecensioneDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

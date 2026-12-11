@@ -56,68 +56,42 @@ public class GestioneCartellaClinicaServiceImpl implements GestioneCartellaClini
     private VeterinarioRepository veterinarioRepository;
 
     @Transactional(readOnly = true)
-    public CartellaClinicaResponseDTO getCartellaClinica(Long petId) {
-        AuthenticatedUser currentUser = AuthContext.getCurrentUser();
+    public CartellaClinicaResponseDTO getCartellaClinica(final Long petId) {
+        final AuthenticatedUser currentUser = AuthContext.getCurrentUser();
         if (currentUser == null) {
             throw new RuntimeException("Accesso non autorizzato: utente non autenticato");
         }
 
-        petRepository.findById(petId).orElseThrow(() -> new RuntimeException("Pet non trovato"));
+        if (!petRepository.existsById(petId)) {
+            throw new RuntimeException("Pet non trovato");
+        }
 
         if (!isAuthorized(currentUser, petId)) {
             throw new RuntimeException("Accesso negato: utente non autorizzato per questo pet");
         }
 
-        List<RecordMedico> records = recordMedicoRepository.findByPetId(petId);
+        final List<RecordMedico> records = recordMedicoRepository.findByPetId(petId);
         return buildCartellaClinicaDTO(records);
     }
 
     /**
-     * Verifica se l'utente autenticato è autorizzato ad accedere alla cartella clinica di un pet.
-     *
-     * <p><b>Logica:</b></p>
-     * <ul>
-     *   <li>Se il ruolo è {@code PROPRIETARIO}, controlla che il pet appartenga al proprietario.</li>
-     *   <li>Se il ruolo è {@code VETERINARIO}, controlla che il pet sia associato al veterinario.</li>
-     *   <li>Per altri ruoli, restituisce {@code false}.</li>
-     * </ul>
-     *
-     * @param user utente autenticato
-     * @param petId identificativo del pet
-     * @return {@code true} se l'utente è autorizzato, {@code false} altrimenti
+     * Verifica se l'utente autenticato è autorizzato ad accedere alla cartella clinica di un pet
+     * tramite query mirate, senza caricare le entità Pet (e i relativi BLOB) in memoria.
      */
-    private boolean isAuthorized(AuthenticatedUser user, Long petId) {
+    private boolean isAuthorized(final AuthenticatedUser user, final Long petId) {
         return switch (user.getRole()) {
-            case PROPRIETARIO -> proprietarioRepository.findById(user.getId())
-                    .map(p -> p.getPets().stream().anyMatch(pet -> pet.getId().equals(petId)))
-                    .orElse(false);
-            case VETERINARIO -> veterinarioRepository.findById(user.getId())
-                    .map(v -> v.getPetsAssociati().stream().anyMatch(pet -> pet.getId().equals(petId)))
-                    .orElse(false);
+            case PROPRIETARIO -> petRepository.existsByIdAndProprietarioId(petId, user.getId());
+            case VETERINARIO -> petRepository.verificaAssociazionePetVeterinario(petId, user.getId());
             default -> false;
         };
     }
 
-    /**
-     * Costruisce un {@link CartellaClinicaResponseDTO} a partire da una lista di record medici.
-     *
-     * <p><b>Logica:</b></p>
-     * <ul>
-     *   <li>Inizializza il DTO con liste vuote.</li>
-     *   <li>Itera sui record medici e li classifica in base al tipo:
-     *       {@link Vaccinazione}, {@link VisitaMedica}, {@link Patologia}, {@link Terapia}.</li>
-     *   <li>Converte ogni record nel rispettivo DTO di risposta.</li>
-     * </ul>
-     *
-     * @param records lista di record medici associati al pet
-     * @return {@link CartellaClinicaResponseDTO} popolato con i dati dei record medici
-     */
-    private CartellaClinicaResponseDTO buildCartellaClinicaDTO(List<RecordMedico> records) {
-        CartellaClinicaResponseDTO dto = new CartellaClinicaResponseDTO(
+    private CartellaClinicaResponseDTO buildCartellaClinicaDTO(final List<RecordMedico> records) {
+        final CartellaClinicaResponseDTO dto = new CartellaClinicaResponseDTO(
                 new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>()
         );
 
-        for (RecordMedico record : records) {
+        for (final RecordMedico record : records) {
             if (record instanceof Vaccinazione) {
                 dto.getVaccinazioni().add(VaccinazioneResponseDTO.from((Vaccinazione) record));
             } else if (record instanceof VisitaMedica) {

@@ -20,8 +20,8 @@ public class PatologiaResponseDTO {
     public PatologiaResponseDTO() {
     }
 
-    public PatologiaResponseDTO(Long patologiaId, String nome, LocalDate dataDiDiagnosi, String sintomiOsservati,
-                                String diagnosi, String terapiaAssociata, Long petId, Long veterinarioId, String nomeVeterinarioCompleto) {
+    public PatologiaResponseDTO(final Long patologiaId, final String nome, final LocalDate dataDiDiagnosi, final String sintomiOsservati,
+                                final String diagnosi, final String terapiaAssociata, final Long petId, final Long veterinarioId, final String nomeVeterinarioCompleto) {
         this.patologiaId = patologiaId;
         this.nome = nome;
         this.dataDiDiagnosi = dataDiDiagnosi;
@@ -34,33 +34,33 @@ public class PatologiaResponseDTO {
     }
 
     public Long getPatologiaId() { return patologiaId; }
-    public void setPatologiaId(Long patologiaId) { this.patologiaId = patologiaId; }
+    public void setPatologiaId(final Long patologiaId) { this.patologiaId = patologiaId; }
 
     public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public void setNome(final String nome) { this.nome = nome; }
 
     public LocalDate getDataDiDiagnosi() { return dataDiDiagnosi; }
-    public void setDataDiDiagnosi(LocalDate dataDiDiagnosi) { this.dataDiDiagnosi = dataDiDiagnosi; }
+    public void setDataDiDiagnosi(final LocalDate dataDiDiagnosi) { this.dataDiDiagnosi = dataDiDiagnosi; }
 
     public String getSintomiOsservati() { return sintomiOsservati; }
-    public void setSintomiOsservati(String sintomiOsservati) { this.sintomiOsservati = sintomiOsservati; }
+    public void setSintomiOsservati(final String sintomiOsservati) { this.sintomiOsservati = sintomiOsservati; }
 
     public String getDiagnosi() { return diagnosi; }
-    public void setDiagnosi(String diagnosi) { this.diagnosi = diagnosi; }
+    public void setDiagnosi(final String diagnosi) { this.diagnosi = diagnosi; }
 
     public String getTerapiaAssociata() { return terapiaAssociata; }
-    public void setTerapiaAssociata(String terapiaAssociata) { this.terapiaAssociata = terapiaAssociata; }
+    public void setTerapiaAssociata(final String terapiaAssociata) { this.terapiaAssociata = terapiaAssociata; }
 
     public Long getPetId() { return petId; }
-    public void setPetId(Long petId) { this.petId = petId; }
+    public void setPetId(final Long petId) { this.petId = petId; }
 
     public Long getVeterinarioId() { return veterinarioId; }
-    public void setVeterinarioId(Long veterinarioId) { this.veterinarioId = veterinarioId; }
+    public void setVeterinarioId(final Long veterinarioId) { this.veterinarioId = veterinarioId; }
 
     public String getNomeVeterinarioCompleto() { return nomeVeterinarioCompleto; }
-    public void setNomeVeterinarioCompleto(String nomeVeterinarioCompleto) { this.nomeVeterinarioCompleto = nomeVeterinarioCompleto; }
+    public void setNomeVeterinarioCompleto(final String nomeVeterinarioCompleto) { this.nomeVeterinarioCompleto = nomeVeterinarioCompleto; }
 
-    public static PatologiaResponseDTO from(Patologia patologia) {
+    public static PatologiaResponseDTO from(final Patologia patologia) {
         return new PatologiaResponseDTO(
                 patologia.getId(),
                 patologia.getNome(),

@@ -46,7 +46,7 @@ public class Clinica {
     public Clinica() {
     }
 
-    public Clinica(String nome, String indirizzo, String numeroTelefono, Double latitudine, Double longitudine) {
+    public Clinica(final String nome, final String indirizzo, final String numeroTelefono, final Double latitudine, final Double longitudine) {
         this.nome = nome;
         this.indirizzo = indirizzo;
         this.numeroTelefono = numeroTelefono;
@@ -58,7 +58,7 @@ public class Clinica {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -66,7 +66,7 @@ public class Clinica {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -74,7 +74,7 @@ public class Clinica {
         return indirizzo;
     }
 
-    public void setIndirizzo(String indirizzo) {
+    public void setIndirizzo(final String indirizzo) {
         this.indirizzo = indirizzo;
     }
 
@@ -82,7 +82,7 @@ public class Clinica {
         return numeroTelefono;
     }
 
-    public void setNumeroTelefono(String numeroTelefono) {
+    public void setNumeroTelefono(final String numeroTelefono) {
         this.numeroTelefono = numeroTelefono;
     }
 
@@ -90,7 +90,7 @@ public class Clinica {
         return latitudine;
     }
 
-    public void setLatitudine(Double latitudine) {
+    public void setLatitudine(final Double latitudine) {
         this.latitudine = latitudine;
     }
 
@@ -98,7 +98,7 @@ public class Clinica {
         return longitudine;
     }
 
-    public void setLongitudine(Double longitudine) {
+    public void setLongitudine(final Double longitudine) {
         this.longitudine = longitudine;
     }
 
@@ -106,7 +106,7 @@ public class Clinica {
         return veterinario;
     }
 
-    public void setVeterinario(Veterinario veterinario) {
+    public void setVeterinario(final Veterinario veterinario) {
         this.veterinario = veterinario;
     }
 
@@ -114,7 +114,7 @@ public class Clinica {
         return orariApertura;
     }
 
-    public void setOrariApertura(List<OrarioDiApertura> orariApertura) {
+    public void setOrariApertura(final List<OrarioDiApertura> orariApertura) {
         this.orariApertura = orariApertura;
     }
 }

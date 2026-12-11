@@ -92,7 +92,7 @@ public class ReportClinicheController {
      * @return {@link ResponseEntity} contenente la lista di {@link InfoClinicheDTO} delle cliniche più vicine.
      */
     @GetMapping("/mostraMappa/{lat}/{lon}")
-    public ResponseEntity<List<InfoClinicheDTO>> getDatiMappa(@PathVariable double lat, @PathVariable double lon) {
+    public ResponseEntity<List<InfoClinicheDTO>> getDatiMappa(@PathVariable final double lat, @PathVariable final double lon) {
         return ResponseEntity.ok(reportClinicheService.prelevaDatiMappa(lat, lon));
     }
 

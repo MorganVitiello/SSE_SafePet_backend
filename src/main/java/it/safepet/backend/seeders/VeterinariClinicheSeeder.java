@@ -22,26 +22,33 @@ public class VeterinariClinicheSeeder implements CommandLineRunner {
     private final ClinicaRepository clinicaRepository;
     private final PasswordEncoder passwordEncoder;
 
-    @Value("true")
+    @Value("${app.db.seeder.enabled:false}")
+    private boolean seedEnabled;
+
+    @Value("${app.db.seeder.reset:false}")
     private boolean resetDatabase;
 
-    public VeterinariClinicheSeeder(ClinicaRepository clinicaRepository, PasswordEncoder passwordEncoder) {
+    public VeterinariClinicheSeeder(final ClinicaRepository clinicaRepository, final PasswordEncoder passwordEncoder) {
         this.clinicaRepository = clinicaRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     @Transactional
-    public void run(String... args) throws Exception {
+    public void run(final String... args) throws Exception {
+        if (!seedEnabled) {
+            System.out.println("Seeder Cliniche disabilitato.");
+            return;
+        }
+
         if (resetDatabase) {
-            System.out.println("### Reset tabelle veterinari, cliniche, orari_di_apertura");
             clinicaRepository.deleteAll();
-            System.out.println("### Tabelle veterinari, cliniche, orari_di_apertura resettate con successo");
+            System.out.println("Eliminazione Cliniche");
         }
 
         if (clinicaRepository.count() == 0) {
             System.out.println("### Inizio popolamento tabelle veterinari, cliniche, orari_di_apertura");
-            ArrayList<Clinica> cliniche = new ArrayList<Clinica>() {{
+            final ArrayList<Clinica> cliniche = new ArrayList<Clinica>() {{
                 add(new Clinica("Zampa Felice", "Via Ugo Foscolo, 18 - Salerno", "0899911111", 40.667808217305264, 14.798157969061371));
                 add(new Clinica("Oasi Vet", "Via Aldo Moro, 1 - Baronissi", "0899955555", 40.748323195781786, 14.775263009418884));
                 add(new Clinica("Animalia", "Via Michele Vernieri, 16 - Salerno", "0899922222", 40.681698254988945, 14.766198224076366));
@@ -64,7 +71,7 @@ public class VeterinariClinicheSeeder implements CommandLineRunner {
                 add(new Clinica("Vet Zen", "Via S. Clemente, 150 - Nocera Superiore", "0899919191", 40.74180229816638, 14.672751189300856));
             }};
 
-            ArrayList<Veterinario> veterinari =  new ArrayList<Veterinario>() {{
+            final ArrayList<Veterinario> veterinari =  new ArrayList<Veterinario>() {{
                 add(new Veterinario("Simone", "Cimmino", LocalDate.of(1985, 4, 12),
                         "M", "scimmino@gmail.com", passwordEncoder.encode("SCimmino.85"), "3311111111", "Cani, gatti"));
                 add(new Veterinario("Luca", "Salvatore", LocalDate.of(1980, 6, 8),
@@ -107,9 +114,10 @@ public class VeterinariClinicheSeeder implements CommandLineRunner {
                         "M", "lparisi@gmail.com", passwordEncoder.encode("LParisi.87"), "3312121212", "Cani, gatti, roditori"));
             }};
 
-            for (int i = 0; i < cliniche.size(); i++) {
-                Clinica c = cliniche.get(i);
-                Veterinario v = veterinari.get(i);
+            final int clinicheSize = cliniche.size();
+            for (int i = 0; i < clinicheSize; ++i) {
+                final Clinica c = cliniche.get(i);
+                final Veterinario v = veterinari.get(i);
                 v.setClinica(c);
                 c.setVeterinario(v);
                 aggiungiOrariStandard(c);
@@ -120,8 +128,8 @@ public class VeterinariClinicheSeeder implements CommandLineRunner {
         }
     }
 
-    private void aggiungiOrariStandard(Clinica clinica) {
-        for (OrarioDiApertura.Giorno giorno : Arrays.asList(
+    private void aggiungiOrariStandard(final Clinica clinica) {
+        for (final OrarioDiApertura.Giorno giorno : Arrays.asList(
                 OrarioDiApertura.Giorno.LUNEDI,
                 OrarioDiApertura.Giorno.MARTEDI,
                 OrarioDiApertura.Giorno.MERCOLEDI,

@@ -9,8 +9,8 @@ public class OrariClinicaResponseDTO {
     private LocalTime orarioChiusura;
     private Boolean aperto24h;
 
-    public OrariClinicaResponseDTO(Giorno giorno, LocalTime orarioApertura,
-                                   LocalTime orarioChiusura, Boolean aperto24h) {
+    public OrariClinicaResponseDTO(final Giorno giorno, final LocalTime orarioApertura,
+                                   final LocalTime orarioChiusura, final Boolean aperto24h) {
         this.giorno = giorno;
         this.orarioApertura = orarioApertura;
         this.orarioChiusura = orarioChiusura;
@@ -21,7 +21,7 @@ public class OrariClinicaResponseDTO {
         return giorno;
     }
 
-    public void setGiorno(Giorno giorno) {
+    public void setGiorno(final Giorno giorno) {
         this.giorno = giorno;
     }
 
@@ -29,7 +29,7 @@ public class OrariClinicaResponseDTO {
         return orarioApertura;
     }
 
-    public void setOrarioApertura(LocalTime orarioApertura) {
+    public void setOrarioApertura(final LocalTime orarioApertura) {
         this.orarioApertura = orarioApertura;
     }
 
@@ -37,7 +37,7 @@ public class OrariClinicaResponseDTO {
         return orarioChiusura;
     }
 
-    public void setOrarioChiusura(LocalTime orarioChiusura) {
+    public void setOrarioChiusura(final LocalTime orarioChiusura) {
         this.orarioChiusura = orarioChiusura;
     }
 
@@ -45,7 +45,7 @@ public class OrariClinicaResponseDTO {
         return aperto24h;
     }
 
-    public void setAperto24h(Boolean aperto24h) {
+    public void setAperto24h(final Boolean aperto24h) {
         this.aperto24h = aperto24h;
     }
 }

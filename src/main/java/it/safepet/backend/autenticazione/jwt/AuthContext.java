@@ -4,7 +4,7 @@ public class AuthContext {
 
     private static final ThreadLocal<AuthenticatedUser> CURRENT_USER = new ThreadLocal<>();
 
-    public static void setCurrentUser(AuthenticatedUser user) {
+    public static void setCurrentUser(final AuthenticatedUser user) {
         CURRENT_USER.set(user);
     }
 

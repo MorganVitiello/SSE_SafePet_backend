@@ -12,7 +12,7 @@ public class PazienteResponseDTO {
     private String sesso;
     private String fotoBase64;
 
-    public PazienteResponseDTO(Long id, String specie, String nome, LocalDate dataNascita, String proprietario, String sesso, byte[] foto) {
+    public PazienteResponseDTO(final Long id, final String specie, final String nome, final LocalDate dataNascita, final String proprietario, final String sesso, final byte[] foto) {
         this.id = id;
         this.specie = specie;
         this.nome = nome;
@@ -27,13 +27,13 @@ public class PazienteResponseDTO {
 
     public Long getId() { return id; }
 
-    public void setId(Long id) { this.id = id; }
+    public void setId(final Long id) { this.id = id; }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
+    public void setNome(final String nome) {
         this.nome = nome;
     }
 
@@ -41,7 +41,7 @@ public class PazienteResponseDTO {
         return specie;
     }
 
-    public void setSpecie(String specie) {
+    public void setSpecie(final String specie) {
         this.specie = specie;
     }
 
@@ -49,7 +49,7 @@ public class PazienteResponseDTO {
         return dataNascita;
     }
 
-    public void setDataNascita(LocalDate dataNascita) {
+    public void setDataNascita(final LocalDate dataNascita) {
         this.dataNascita = dataNascita;
     }
 
@@ -57,7 +57,7 @@ public class PazienteResponseDTO {
         return proprietario;
     }
 
-    public void setProprietario(String proprietario) {
+    public void setProprietario(final String proprietario) {
         this.proprietario = proprietario;
     }
 
@@ -65,7 +65,7 @@ public class PazienteResponseDTO {
         return sesso;
     }
 
-    public void setSesso(String sesso) {
+    public void setSesso(final String sesso) {
         this.sesso = sesso;
     }
 
@@ -73,7 +73,7 @@ public class PazienteResponseDTO {
         return fotoBase64;
     }
 
-    public void setFotoBase64(String fotoBase64) {
+    public void setFotoBase64(final String fotoBase64) {
         this.fotoBase64 = fotoBase64;
     }
 }
