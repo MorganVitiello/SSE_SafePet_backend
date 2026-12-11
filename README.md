@@ -28,7 +28,7 @@ La repository include tre branch principali utilizzati lungo tutto il flusso spe
 └─ main                 # backend finale integrato
 ```
 
-I log degli esperimenti e gli output grezzi e sono archiviati in:
+I log degli esperimenti e gli output grezzi sono archiviati in:
 ```
 sse-reports/
    ├─ baseline/
@@ -62,7 +62,7 @@ EnergiBridge è uno strumento per la misurazione energetica utilizzato per campi
 * Il consumo energetico del package CPU e dei core (PP0) in Joule
 * L'assorbimento di potenza medio e di picco in Watt
 * L'utilizzo della CPU e l'impronta di memoria RAM sotto carichi di lavoro controllati
-EnergiBridge viene orchestrato tramite script uno Bash dedicato su scenari di esecuzione riproducibili (idle_os, idle_app e load).
+EnergiBridge viene orchestrato tramite uno script Bash dedicato su scenari di esecuzione riproducibili (idle_os, idle_app e load).
 
 ---
 
@@ -73,7 +73,6 @@ Apache JMeter viene utilizzato per eseguire la valutazione delle prestazioni e d
 * Stabilità, saturazione delle risorse e tasso di errore sotto carico
 
 JMeter viene eseguito da riga di comando su diversi profili di test:
-* **Performance Testing**: definisce le metriche di riferimento di latenza e throughput sui principali endpoint GET per individuare eventuali regressioni.
 * **Load Testing**: applica un traffico nominale sostenuto per valutare il comportamento a regime e l'efficienza energetica a runtime.
 * **Stress Testing**: spinge le richieste concorrenti oltre i limiti dei thread del server per valutare le soglie di saturazione e la capacità massima di throughput.
 * **Spike Testing**: introduce picchi improvvisi di traffico per esaminare la resilienza del sistema e i tempi di recupero.
@@ -87,8 +86,8 @@ Esso è stato configurato in un profilo Maven dedicato (jmh) per non appesantire
 * Generazione, validazione ed estrazione dei dati dai token JWT, eseguite ad ogni richiesta verso gli endpoint protetti
 * Generazione dei codici di collegamento tra proprietario e veterinario
 * Verifica degli orari di apertura e calcolo della distanza geografica per trovare le cliniche più vicine
-* classificazione e conversione in DTO dei diversi record medici della cartella clinica di un animale
-* composizione in memoria del codice HTML delle tabelle del libretto sanitario, al crescere del numero di voci cliniche
+* Classificazione e conversione in DTO dei diversi record medici della cartella clinica di un animale
+* Composizione in memoria del codice HTML delle tabelle del libretto sanitario, al crescere del numero di voci cliniche
   
 ---
 
@@ -114,7 +113,7 @@ L'analisi di GUIDO è stata eseguita sulla repository originale di SafePet ([htt
 
 Per eseguire il backend è necessario seguire i seguenti passaggi:
 1.  **Avviare Intellij** e clonare la repository del progetto:
-    * `https://github.com/Progetto-SafePet/SafePet_backend.git`
+    * `https://github.com/MorganVitiello/SSE_SafePet_backend.git`
 2.  **Aprire Docker**.
 3.  Tramite il terminale di Intellij digitare:
     * `docker compose up -d`
