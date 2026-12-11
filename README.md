@@ -125,6 +125,7 @@ Per eseguire il backend è necessario seguire i seguenti passaggi:
 
 ## Crediti
 Autori Originali del Backend: https://github.com/Progetto-SafePet/SafePet_backend
+
 Autori dell'Analisi e del Refactoring SSE: Cimmino Simone, Memoli Chiara, Vitiello Morgan
 
 ---
